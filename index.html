@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Light Radio 93.9 FM | Radio Chrétienne à Lomé</title>
+  <meta name="description" content="Light Radio 93.9 FM – Radio chrétienne à Lomé, diffusion de la parole de Dieu, émissions spirituelles et musique gospel.">
+  
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    /* Variables couleurs cohérentes avec le logo */
+    :root {
+      --primary-blue: #1B1464;
+      --secondary-blue: #2A1F8C;
+      --accent-orange: #FFA500;
+      --light-orange: #FFB733;
+      --purple: #8A2BE2;
+      --light-bg: #f8f9ff;
+      --white: #ffffff;
+    }
+    
+    /* Styles améliorés */
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #f8f9ff 0%, #eef1ff 100%);
+      margin: 0;
+      padding: 0;
+    }
+    
+    /* Conteneur principal */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    
+    /* Header amélioré */
+    header {
+      background: linear-gradient(135deg, var(--primary-blue) 0%, var(--secondary-blue) 100%);
+      padding: 15px 0;
+      box-shadow: 0 4px 20px rgba(27, 20, 100, 0.15);
+      position: relative;
+      z-index: 1000;
+    }
+    
+    .branding {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    
+    .branding img {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      border: 3px solid var(--accent-orange);
+      box-shadow: 0 4px 15px rgba(255, 165, 0, 0.3);
+      transition: transform 0.3s ease;
+    }
+    
+    .branding img:hover {
+      transform: scale(1.05);
+    }
+    
+    .branding h1 {
+      font-size: 28px;
+      color: white;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+    }
+    
+    .branding span {
+      color: var(--accent-orange);
+      font-weight: bold;
+    }
+    
+    nav ul {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 15px;
+      padding: 0;
+      list-style: none;
+    }
+    
+    nav a {
+      padding: 12px 20px;
+      border-radius: 30px;
+      transition: all 0.3s ease;
+      font-weight: 500;
+      color: white;
+      text-decoration: none;
+    }
+    
+    nav a:hover {
+      background: rgba(255, 165, 0, 0.15);
+      transform: translateY(-2px);
+    }
+    
+    /* Hero section spectaculaire */
+    .hero {
+      background: linear-gradient(rgba(27, 20, 100, 0.85), rgba(138, 43, 226, 0.85)),
+                  url('https://images.unsplash.com/photo-1563089145-599997674d42?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+      background-size: cover;
+      background-position: center;
+      color: white;
+      text-align: center;
+      padding: 100px 20px;
+      margin-top: 0;
+      border-radius: 0 0 40px 40px;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: radial-gradient(circle at center, transparent 20%, rgba(0,0,0,0.3) 100%);
+    }
+    
+    .hero h2 {
+      font-size: 3.5rem;
+      margin-bottom: 20px;
+      text-shadow: 3px 3px 6px rgba(0,0,0,0.3);
+      position: relative;
+      animation: fadeInUp 1s ease;
+    }
+    
+    .hero p {
+      font-size: 1.5rem;
+      max-width: 800px;
+      margin: 0 auto;
+      position: relative;
+      animation: fadeInUp 1s ease 0.2s forwards;
+      opacity: 0;
+    }
+    
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    /* Présentation améliorée */
+    .presentation {
+      background: white;
+      padding: 60px 40px;
+      margin: 40px auto;
+      border-radius: 25px;
+      box-shadow: 0 10px 40px rgba(27, 20, 100, 0.1);
+      max-width: 1100px;
+      text-align: center;
+      border-left: 5px solid var(--accent-orange);
+      position: relative;
+    }
+    
+    .presentation::before {
+      content: "🎙️";
+      position: absolute;
+      top: -25px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: white;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+    
+    .presentation h3 {
+      color: var(--primary-blue);
+      font-size: 2.2rem;
+      margin-bottom: 25px;
+      position: relative;
+      display: inline-block;
+    }
+    
+    .presentation h3::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80px;
+      height: 4px;
+      background: linear-gradient(to right, var(--accent-orange), var(--purple));
+      border-radius: 2px;
+    }
+    
+    .presentation p {
+      font-size: 1.2rem;
+      line-height: 1.8;
+      color: #555;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    
+    /* Live zone améliorée */
+    .live-zone {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      max-width: 1200px;
+      margin: 60px auto;
+      padding: 0 20px;
+    }
+    
+    @media (max-width: 768px) {
+      .live-zone {
+        grid-template-columns: 1fr;
+      }
+    }
+    
+    .radio-card {
+      background: linear-gradient(135deg, var(--primary-blue) 0%, var(--secondary-blue) 100%);
+      border-radius: 25px;
+      padding: 40px;
+      color: white;
+      text-align: center;
+      box-shadow: 0 15px 40px rgba(27, 20, 100, 0.2);
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.3s ease;
+    }
+    
+    .radio-card:hover {
+      transform: translateY(-10px);
+    }
+    
+    .radio-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: linear-gradient(to right, var(--accent-orange), var(--purple));
+    }
+    
+    .radio-card img {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      border: 5px solid var(--accent-orange);
+      margin-bottom: 25px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
+    
+    .radio-card h3 {
+      font-size: 1.8rem;
+      margin-bottom: 15px;
+      color: var(--accent-orange);
+    }
+    
+    #status {
+      font-size: 1.2rem;
+      margin-bottom: 25px;
+      padding: 10px 20px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      display: inline-block;
+      backdrop-filter: blur(10px);
+    }
+    
+    #btn {
+      background: linear-gradient(135deg, var(--accent-orange) 0%, var(--light-orange) 100%);
+      color: white;
+      border: none;
+      padding: 18px 40px;
+      font-size: 1.2rem;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin: 0 auto 30px;
+      box-shadow: 0 10px 20px rgba(255, 165, 0, 0.3);
+    }
+    
+    #btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 15px 25px rgba(255, 165, 0, 0.4);
+    }
+    
+    .bars {
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      gap: 8px;
+      height: 60px;
+      margin-top: 20px;
+    }
+    
+    .bar {
+      width: 10px;
+      background: linear-gradient(to top, var(--accent-orange), var(--light-orange));
+      border-radius: 5px 5px 0 0;
+      transition: height 0.2s ease;
+    }
+    
+    /* Video box améliorée */
+    .video-box {
+      background: white;
+      border-radius: 25px;
+      overflow: hidden;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease;
+    }
+    
+    .video-box:hover {
+      transform: translateY(-10px);
+    }
+    
+    .video-frame {
+      width: 100%;
+      height: 300px;
+      overflow: hidden;
+      position: relative;
+    }
+    
+    .video-frame iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+    
+    .live-banner {
+      background: linear-gradient(135deg, var(--primary-blue) 0%, var(--purple) 100%);
+      color: white;
+      padding: 20px;
+      text-align: center;
+      font-size: 1.2rem;
+      font-weight: bold;
+      position: relative;
+    }
+    
+    .live-banner::before {
+      content: '🔴';
+      margin-right: 10px;
+      animation: pulse 1.5s infinite;
+    }
+    
+    @keyframes pulse {
+      0% { opacity: 1; }
+      50% { opacity: 0.5; }
+      100% { opacity: 1; }
+    }
+    
+    /* Badge live flottant */
+    .live-badge {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background: linear-gradient(135deg, #ff0000, #ff4444);
+      color: white;
+      padding: 12px 25px;
+      border-radius: 30px;
+      font-weight: bold;
+      z-index: 1001;
+      box-shadow: 0 5px 20px rgba(255, 0, 0, 0.3);
+      animation: pulse 2s infinite;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    /* Footer amélioré */
+    footer {
+      background: linear-gradient(135deg, var(--primary-blue) 0%, var(--secondary-blue) 100%);
+      color: white;
+      padding: 60px 0 30px;
+      margin-top: 80px;
+      position: relative;
+    }
+    
+    footer::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: linear-gradient(to right, var(--accent-orange), var(--purple));
+    }
+    
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 40px;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    
+    .footer-grid h3 {
+      color: var(--accent-orange);
+      font-size: 1.4rem;
+      margin-bottom: 20px;
+      position: relative;
+      padding-bottom: 10px;
+    }
+    
+    .footer-grid h3::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 50px;
+      height: 3px;
+      background: white;
+    }
+    
+    .copy {
+      text-align: center;
+      margin-top: 50px;
+      padding-top: 30px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      color: rgba(255, 255, 255, 0.8);
+      max-width: 1200px;
+      margin-left: auto;
+      margin-right: auto;
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+    
+    /* WhatsApp amélioré */
+    .whatsapp {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: #25D366;
+      color: white;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 30px;
+      text-decoration: none;
+      box-shadow: 0 5px 20px rgba(37, 211, 102, 0.3);
+      transition: all 0.3s ease;
+      z-index: 1000;
+    }
+    
+    .whatsapp:hover {
+      transform: scale(1.1);
+      box-shadow: 0 10px 25px rgba(37, 211, 102, 0.4);
+    }
+    
+    /* Animation pour les barres audio */
+    @keyframes audioBars {
+      0%, 100% { height: 20%; }
+      50% { height: 80%; }
+    }
+    
+    /* Section statistiques */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      max-width: 1200px;
+      margin: 60px auto;
+      padding: 0 20px;
+    }
+    
+    .stat-card {
+      background: white;
+      padding: 30px;
+      border-radius: 20px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+      transition: transform 0.3s ease;
+    }
+    
+    .stat-card:hover {
+      transform: translateY(-5px);
+    }
+    
+    .stat-card i {
+      font-size: 40px;
+      color: var(--accent-orange);
+      margin-bottom: 15px;
+    }
+    
+    .stat-card .number {
+      font-size: 2.5rem;
+      font-weight: bold;
+      color: var(--primary-blue);
+      margin-bottom: 10px;
+    }
+    
+    .stat-card .label {
+      color: #666;
+      font-size: 1rem;
+    }
+    
+    /* Responsive */
+    @media (max-width: 768px) {
+      .hero h2 {
+        font-size: 2.5rem;
+      }
+      
+      .hero p {
+        font-size: 1.2rem;
+      }
+      
+      .presentation {
+        padding: 40px 20px;
+        margin: 40px 20px;
+      }
+      
+      .presentation h3 {
+        font-size: 1.8rem;
+      }
+      
+      .branding {
+        justify-content: center;
+        flex-direction: column;
+        text-align: center;
+      }
+      
+      nav ul {
+        gap: 5px;
+      }
+      
+      nav a {
+        padding: 10px 15px;
+        font-size: 0.9rem;
+      }
+      
+      .live-badge {
+        padding: 10px 20px;
+        font-size: 0.9rem;
+        right: 10px;
+        top: 10px;
+      }
+    }
+    
+    @media (max-width: 480px) {
+      .hero h2 {
+        font-size: 2rem;
+      }
+      
+      .hero p {
+        font-size: 1rem;
+      }
+      
+      .presentation h3 {
+        font-size: 1.5rem;
+      }
+      
+      .presentation p {
+        font-size: 1rem;
+      }
+      
+      .stats {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- BADGE LIVE -->
+<div class="live-badge">
+  <i class="fas fa-broadcast-tower"></i> EN DIRECT
+</div>
+
+<!-- HEADER -->
+<header>
+  <div class="container">
+    <div class="branding">
+      <img src="images/logoradio.jpg" alt="Light Radio 93.9 FM">
+      <h1>Light Radio <span>93.9 FM</span></h1>
+    </div>
+
+    <nav>
+      <ul>
+        <li><a href="index.html">HOME</a></li>
+        <li><a href="programmes.html">PROGRAMMES</a></li>
+        <li><a href="equipe.html">NOTRE ÉQUIPE</a></li>
+        <li><a href="replay.html">REPLAY</a></li>
+        <li><a href="evenements.html">ÉVÉNEMENTS</a></li>
+        <li><a href="bible.html">BIBLE CHEZ VOUS</a></li>
+        <li><a href="catalogue.html">CATALOGUE</a></li>
+        <li><a href="audimat.html">AUDIMAT</a></li>
+        <li><a href="societe.html">SOCIÉTÉ</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <h2>Bienvenue sur Light Radio 93.9 FM</h2>
+    <p>La radio chrétienne qui éclaire, inspire et transforme les vies</p>
+  </div>
+</section>
+
+<!-- STATISTIQUES RAPIDES -->
+<section class="stats">
+  <div class="stat-card">
+    <i class="fas fa-users"></i>
+    <div class="number">24/7</div>
+    <div class="label">Diffusion continue</div>
+  </div>
+  <div class="stat-card">
+    <i class="fas fa-globe-africa"></i>
+    <div class="number">93.9</div>
+    <div class="label">FM Lomé & Streaming</div>
+  </div>
+  <div class="stat-card">
+    <i class="fas fa-microphone-alt"></i>
+    <div class="number">50+</div>
+    <div class="label">Émissions mensuelles</div>
+  </div>
+  <div class="stat-card">
+    <i class="fas fa-heart"></i>
+    <div class="number">15+</div>
+    <div class="label">Années d'existence</div>
+  </div>
+</section>
+
+<!-- PRESENTATION -->
+<section class="presentation">
+  <div class="container">
+    <h3>Présentation de la Radio</h3>
+    <p>
+      Light Radio 93.9 FM est une station chrétienne dédiée à la diffusion
+      de la parole de Dieu, de la musique inspirante et des émissions éducatives.
+      Notre mission est d'édifier les familles, transmettre l'espérance et apporter
+      la lumière divine dans chaque foyer. Avec plus de 15 ans d'existence,
+      nous touchons des milliers de cœurs chaque jour au Togo et dans le monde.
+    </p>
+  </div>
+</section>
+
+<!-- LIVE ZONE -->
+<section class="live-zone">
+  <div class="radio-card">
+    <img src="images/logoradio.jpg" alt="Light Radio">
+    <h3>Light Radio Togo</h3>
+    <p id="status">🔴 En direct</p>
+    <button id="btn">
+      <i class="fas fa-play"></i>
+      <span>Lecture</span>
+    </button>
+
+    <div class="bars">
+      <div class="bar"></div>
+      <div class="bar"></div>
+      <div class="bar"></div>
+      <div class="bar"></div>
+      <div class="bar"></div>
+    </div>
+
+    <audio id="player" src="https://play.radioking.io/adjafi-fm"></audio>
+  </div>
+
+  <div class="video-box">
+    <div class="video-frame">
+      <iframe src="https://www.youtube.com/embed/q7vArhZa6dc"
+        width="100%" height="100%" allowfullscreen></iframe>
+    </div>
+
+    <div class="live-banner">
+      VIP L'INVITÉ | Foi, Espoir et Victoire
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h3>Light Radio 93.9 FM</h3>
+        <p>Radio chrétienne d'édification, d'espérance et de transformation.</p>
+        <div style="margin-top: 15px;">
+          <i class="fas fa-pray"></i> Une radio qui prie avec vous
+        </div>
+      </div>
+
+      <div>
+        <h3>Contact & Adresse</h3>
+        <p><i class="fas fa-map-marker-alt"></i> Lomé – Togo</p>
+        <p><i class="fas fa-phone"></i> +228 93 79 01 01</p>
+        <p><i class="fas fa-envelope"></i> contact@lightradiotogo.com</p>
+        <p><i class="fas fa-clock"></i> 24h/24, 7j/7</p>
+      </div>
+
+      <div>
+        <h3>Suivez-nous</h3>
+        <p>
+          <a href="#" style="color: white; margin-right: 15px; text-decoration: none;"><i class="fab fa-facebook"></i> Facebook</a><br>
+          <a href="#" style="color: white; margin-right: 15px; text-decoration: none;"><i class="fab fa-youtube"></i> YouTube</a><br>
+          <a href="#" style="color: white; margin-right: 15px; text-decoration: none;"><i class="fab fa-instagram"></i> Instagram</a><br>
+          <a href="#" style="color: white; text-decoration: none;"><i class="fab fa-tiktok"></i> TikTok</a>
+        </p>
+      </div>
+    </div>
+
+    <div class="copy">
+      © 2025 Light Radio 93.9 FM – Tous droits réservés | Une radio au service de Dieu et de la communauté
+    </div>
+  </div>
+</footer>
+
+<!-- WHATSAPP -->
+<a href="https://wa.me/22893790101" class="whatsapp" target="_blank">
+  <i class="fab fa-whatsapp"></i>
+</a>
+
+<script>
+// Animation des barres
+const bars = document.querySelectorAll('.bar');
+let animationInterval;
+
+function animateBars() {
+  bars.forEach(bar => {
+    const height = Math.floor(Math.random() * 80) + 20;
+    bar.style.height = `${height}%`;
+  });
+}
+
+// Player functionality
+const p = document.getElementById("player");
+const b = document.getElementById("btn");
+const s = document.getElementById("status");
+
+b.onclick = () => {
+  if (p.paused) {
+    p.play().then(() => {
+      b.innerHTML = '<i class="fas fa-pause"></i><span>Pause</span>';
+      s.textContent = "🔴 En direct";
+      s.style.color = "#FFA500";
+      
+      // Démarrer l'animation des barres
+      animationInterval = setInterval(animateBars, 200);
+    }).catch(error => {
+      console.error("Erreur:", error);
+      alert("Impossible de se connecter à la radio. Vérifiez votre connexion internet.");
+    });
+  } else {
+    p.pause();
+    b.innerHTML = '<i class="fas fa-play"></i><span>Lecture</span>';
+    s.textContent = "⏸️ En pause";
+    s.style.color = "#ffffff";
+    
+    // Arrêter l'animation
+    clearInterval(animationInterval);
+    bars.forEach(bar => {
+      bar.style.height = "20%";
+    });
+  }
+};
+
+// Animation initiale
+bars.forEach(bar => {
+  bar.style.height = "20%";
+});
+
+// Animation automatique si la radio joue déjà
+document.addEventListener('DOMContentLoaded', () => {
+  if (!p.paused) {
+    animationInterval = setInterval(animateBars, 200);
+  }
+});
+</script>
+<script src="js/player.js"></script>
+</body>
+</html>

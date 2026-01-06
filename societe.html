@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Société | Light Radio 93.9 FM</title>
+  <meta name="description" content="Actualités société sur Light Radio 93.9 FM : économie, santé, éducation, culture et développement">
+  
+  <!-- CSS principal -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  
+  <!-- CSS spécifique Société -->
+  <style>
+    /* Styles spécifiques pour la société */
+    .societe-hero {
+      background: linear-gradient(rgba(27, 20, 100, 0.85), rgba(138, 43, 226, 0.85)),
+                  url('https://images.unsplash.com/photo-1559028012-481c04fa702d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+      background-size: cover;
+      background-position: center;
+      color: white;
+      text-align: center;
+      padding: 100px 20px;
+      margin-top: 0;
+      border-radius: 0 0 40px 40px;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .societe-hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: radial-gradient(circle at center, transparent 20%, rgba(0,0,0,0.3) 100%);
+    }
+    
+    .societe-hero h2 {
+      font-size: 3.5rem;
+      margin-bottom: 20px;
+      text-shadow: 3px 3px 6px rgba(0,0,0,0.3);
+      position: relative;
+      animation: fadeInUp 1s ease;
+    }
+    
+    .societe-hero p {
+      font-size: 1.5rem;
+      max-width: 800px;
+      margin: 0 auto;
+      position: relative;
+      animation: fadeInUp 1s ease 0.2s forwards;
+      opacity: 0;
+    }
+    
+    /* Section analyse */
+    .societe-analysis {
+      background: white;
+      border-radius: 25px;
+      padding: 40px;
+      max-width: 1200px;
+      margin: 60px auto;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .societe-analysis::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: linear-gradient(to right, var(--accent-orange), var(--purple));
+    }
+    
+    .societe-analysis h3 {
+      color: var(--primary-blue);
+      font-size: 2rem;
+      text-align: center;
+      margin-bottom: 30px;
+    }
+    
+    .societe-analysis p {
+      font-size: 1.2rem;
+      line-height: 1.8;
+      color: var(--gray-medium);
+      text-align: center;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    
+    /* Cartes thématiques */
+    .thematique-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 30px;
+      max-width: 1200px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+    
+    .thematique-card {
+      background: white;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      transition: all 0.3s ease;
+      position: relative;
+    }
+    
+    .thematique-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+    }
+    
+    .thematique-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: linear-gradient(to right, var(--accent-orange), var(--purple));
+    }
+    
+    .thematique-image {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    
+    .thematique-card:hover .thematique-image {
+      transform: scale(1.05);
+    }
+    
+    .thematique-content {
+      padding: 25px;
+      text-align: center;
+    }
+    
+    .thematique-category {
+      position: absolute;
+      top: 15px;
+      left: 15px;
+      background: var(--primary-blue);
+      color: white;
+      padding: 6px 12px;
+      border-radius: 15px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      z-index: 1;
+    }
+    
+    .thematique-title {
+      color: var(--primary-blue);
+      font-size: 1.5rem;
+      margin-bottom: 15px;
+      font-weight: bold;
+    }
+    
+    .thematique-desc {
+      color: var(--gray-medium);
+      font-size: 1rem;
+      line-height: 1.6;
+      margin-bottom: 20px;
+      min-height: 80px;
+    }
+    
+    .thematique-details {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 15px;
+      margin-top: 20px;
+      padding-top: 20px;
+      border-top: 1px solid var(--gray-light);
+    }
+    
+    .detail-item {
+      text-align: center;
+      padding: 10px;
+      background: var(--light-bg);
+      border-radius: 10px;
+    }
+    
+    .detail-icon {
+      font-size: 1.5rem;
+      color: var(--accent-orange);
+      margin-bottom: 8px;
+      display: block;
+    }
+    
+    .detail-text {
+      font-size: 0.9rem;
+      color: var(--gray-medium);
+      font-weight: 600;
+    }
+    
+    /* Section autres thèmes */
+    .other-themes {
+      background: linear-gradient(135deg, var(--primary-blue) 0%, var(--secondary-blue) 100%);
+      border-radius: 25px;
+      padding: 40px;
+      color: white;
+      max-width: 1200px;
+      margin: 60px auto;
+      box-shadow: 0 15px 40px rgba(27, 20, 100, 0.2);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .other-themes::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: linear-gradient(to right, var(--accent-orange), var(--purple));
+    }
+    
+    .other-themes h3 {
+      color: var(--accent-orange);
+      font-size: 2rem;
+      text-align: center;
+      margin-bottom: 40px;
+    }
+    
+    .themes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+    }
+    
+    .theme-card {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 15px;
+      padding: 25px;
+      text-align: center;
+      transition: all 0.3s ease;
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    
+    .theme-card:hover {
+      transform: translateY(-5px);
+      background: rgba(255, 255, 255, 0.15);
+    }
+    
+    .theme-card i {
+      font-size: 2.5rem;
+      color: var(--accent-orange);
+      margin-bottom: 15px;
+      display: block;
+    }
+    
+    .theme-card h4 {
+      font-size: 1.3rem;
+      color: white;
+      margin-bottom: 10px;
+    }
+    
+    .theme-card p {
+      font-size: 0.95rem;
+      color: rgba(255, 255, 255, 0.9);
+      line-height: 1.5;
+    }
+    
+    /* Section émissions */
+    .emissions-section {
+      max-width: 1200px;
+      margin: 60px auto;
+      padding: 0 20px;
+    }
+    
+    .emissions-header {
+      background: linear-gradient(135deg, var(--primary-blue) 0%, var(--secondary-blue) 100%);
+      color: white;
+      padding: 25px;
+      border-radius: 25px 25px 0 0;
+      text-align: center;
+      margin-bottom: 0;
+    }
+    
+    .emissions-header h3 {
+      color: var(--accent-orange);
+      font-size: 2rem;
+    }
+    
+    .emissions-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+      background: white;
+      padding: 30px;
+      border-radius: 0 0 25px 25px;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+    }
+    
+    .emission-card {
+      background: var(--light-bg);
+      border-radius: 15px;
+      padding: 25px;
+      text-align: center;
+      transition: all 0.3s ease;
+      border-left: 4px solid var(--accent-orange);
+    }
+    
+    .emission-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    }
+    
+    .emission-card h4 {
+      color: var(--primary-blue);
+      font-size: 1.3rem;
+      margin-bottom: 15px;
+    }
+    
+    .emission-card p {
+      color: var(--gray-medium);
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+    
+    .emission-schedule {
+      background: white;
+      padding: 10px 15px;
+      border-radius: 20px;
+      display: inline-block;
+      font-weight: 600;
+      color: var(--accent-orange);
+      border: 2px solid var(--accent-orange);
+    }
+    
+    /* Section actions sociales */
+    .actions-section {
+      background: white;
+      border-radius: 25px;
+      padding: 40px;
+      max-width: 1200px;
+      margin: 60px auto;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .actions-section::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: linear-gradient(to right, var(--accent-orange), var(--purple));
+    }
+    
+    .actions-section h3 {
+      color: var(--primary-blue);
+      font-size: 2rem;
+      text-align: center;
+      margin-bottom: 30px;
+    }
+    
+    .actions-timeline {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    
+    .action-item {
+      display: flex;
+      align-items: center;
+      margin-bottom: 30px;
+      padding: 20px;
+      background: var(--light-bg);
+      border-radius: 15px;
+      transition: all 0.3s ease;
+    }
+    
+    .action-item:hover {
+      transform: translateX(10px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    }
+    
+    .action-icon {
+      flex: 0 0 60px;
+      height: 60px;
+      background: var(--primary-blue);
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      margin-right: 20px;
+    }
+    
+    .action-content {
+      flex: 1;
+    }
+    
+    .action-content h4 {
+      color: var(--primary-blue);
+      font-size: 1.3rem;
+      margin-bottom: 8px;
+    }
+    
+    .action-content p {
+      color: var(--gray-medium);
+      line-height: 1.6;
+    }
+    
+    /* Responsive */
+    @media (max-width: 768px) {
+      .societe-hero h2 {
+        font-size: 2.5rem;
+      }
+      
+      .societe-hero p {
+        font-size: 1.2rem;
+      }
+      
+      .thematique-cards {
+        grid-template-columns: 1fr;
+        padding: 0 15px;
+      }
+      
+      .societe-analysis {
+        padding: 30px 20px;
+        margin: 40px 15px;
+      }
+      
+      .other-themes {
+        padding: 30px 20px;
+        margin: 40px 15px;
+      }
+      
+      .themes-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      
+      .emissions-grid {
+        grid-template-columns: 1fr;
+        padding: 20px;
+      }
+      
+      .actions-section {
+        padding: 30px 20px;
+        margin: 40px 15px;
+      }
+      
+      .action-item {
+        flex-direction: column;
+        text-align: center;
+      }
+      
+      .action-icon {
+        margin-right: 0;
+        margin-bottom: 15px;
+      }
+      
+      .thematique-details {
+        grid-template-columns: 1fr;
+      }
+    }
+    
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- BADGE LIVE -->
+<div class="live-badge">
+  <i class="fas fa-broadcast-tower"></i> EN DIRECT
+</div>
+
+<!-- HEADER -->
+<header>
+  <div class="container">
+    <div class="branding">
+      <img src="images/logoradio.jpg" alt="Light Radio 93.9 FM">
+      <h1>Light Radio <span>93.9 FM</span></h1>
+    </div>
+
+    <nav>
+      <ul>
+        <li><a href="index.html">HOME</a></li>
+        <li><a href="programmes.html">PROGRAMMES</a></li>
+        <li><a href="equipe.html">NOTRE ÉQUIPE</a></li>
+        <li><a href="replay.html">REPLAY</a></li>
+        <li><a href="evenements.html">ÉVÉNEMENTS</a></li>
+        <li><a href="bible.html">BIBLE CHEZ VOUS</a></li>
+        <li><a href="catalogue.html">CATALOGUE</a></li>
+        <li><a href="audimat.html">AUDIMAT</a></li>
+        <li><a href="societe.html" class="active">SOCIÉTÉ</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="societe-hero">
+  <div class="container">
+    <h2>Société</h2>
+    <p>Actualités et analyses sur l'économie, la santé, l'éducation et la culture</p>
+  </div>
+</section>
+
+<!-- ANALYSE -->
+<section class="societe-analysis">
+  <div class="container">
+    <h3><i class="fas fa-newspaper"></i> L'Actualité Sociétale</h3>
+    <p>
+      Light Radio 93.9 FM s'intéresse aux questions de société qui touchent 
+      notre communauté. À travers nos émissions et reportages, nous abordons 
+      les thèmes essentiels du développement humain, social et économique 
+      dans une perspective chrétienne, avec des analyses éclairées et 
+      des solutions pratiques pour notre société.
+    </p>
+  </div>
+</section>
+
+<!-- CARTES THÉMATIQUES -->
+<div class="thematique-cards">
+  
+  <!-- CARTE 1 -->
+  <div class="thematique-card">
+    <div class="thematique-category">Économie</div>
+    <img src="images/economie.jpg" alt="Économie & Développement" class="thematique-image">
+    <div class="thematique-content">
+      <h3 class="thematique-title">Économie & Développement</h3>
+      <p class="thematique-desc">
+        Analyses économiques, initiatives entrepreneuriales, développement 
+        local et conseils pour une gestion sage des ressources selon les 
+        principes bibliques.
+      </p>
+      <div class="thematique-details">
+        <div class="detail-item">
+          <i class="fas fa-briefcase detail-icon"></i>
+          <div class="detail-text">Entrepreneuriat</div>
+        </div>
+        <div class="detail-item">
+          <i class="fas fa-chart-line detail-icon"></i>
+          <div class="detail-text">Développement rural</div>
+        </div>
+        <div class="detail-item">
+          <i class="fas fa-hand-holding-usd detail-icon"></i>
+          <div class="detail-text">Finances</div>
+        </div>
+        <div class="detail-item">
+          <i class="fas fa-bullseye detail-icon"></i>
+          <div class="detail-text">Autonomie économique</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- CARTE 2 -->
+  <div class="thematique-card">
+    <div class="thematique-category">Santé</div>
+    <img src="images/sante.jpg" alt="Santé & Bien-être" class="thematique-image">
+    <div class="thematique-content">
+      <h3 class="thematique-title">Santé & Bien-être</h3>
+      <p class="thematique-desc">
+        Prévention santé, bien-être physique et mental, santé publique 
+        et conseils pratiques pour une vie saine et équilibrée.
+      </p>
+      <div class="thematique-details">
+        <div class="detail-item">
+          <i class="fas fa-heartbeat detail-icon"></i>
+          <div class="detail-text">Prévention</div>
+        </div>
+        <div class="detail-item">
+          <i class="fas fa-apple-alt detail-icon"></i>
+          <div class="detail-text">Nutrition</div>
+        </div>
+        <div class="detail-item">
+          <i class="fas fa-brain detail-icon"></i>
+          <div class="detail-text">Santé mentale</div>
+        </div>
+        <div class="detail-item">
+          <i class="fas fa-balance-scale detail-icon"></i>
+          <div class="detail-text">Santé holistique</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- CARTE 3 -->
+  <div class="thematique-card">
+    <div class="thematique-category">Éducation</div>
+    <img src="images/education.jpg" alt="Éducation & Culture" class="thematique-image">
+    <div class="thematique-content">
+      <h3 class="thematique-title">Éducation & Culture</h3>
+      <p class="thematique-desc">
+        Développement humain, éducation des enfants et des jeunes, 
+        préservation des valeurs culturelles et promotion de l'excellence 
+        académique.
+      </p>
+      <div class="thematique-details">
+        <div class="detail-item">
+          <i class="fas fa-graduation-cap detail-icon"></i>
+          <div class="detail-text">Formation</div>
+        </div>
+        <div class="detail-item">
+          <i class="fas fa-home detail-icon"></i>
+          <div class="detail-text">Éducation familiale</div>
+        </div>
+        <div class="detail-item">
+          <i class="fas fa-theater-masks detail-icon"></i>
+          <div class="detail-text">Culture</div>
+        </div>
+        <div class="detail-item">
+          <i class="fas fa-star detail-icon"></i>
+          <div class="detail-text">Épanouissement</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+</div>
+
+<!-- AUTRES THÈMES -->
+<section class="other-themes">
+  <div class="container">
+    <h3><i class="fas fa-layer-group"></i> Autres Thèmes Sociétaux</h3>
+    <div class="themes-grid">
+      <div class="theme-card">
+        <i class="fas fa-users"></i>
+        <h4>Famille</h4>
+        <p>Relations familiales, éducation des enfants, vie conjugale et valeurs familiales chrétiennes.</p>
+      </div>
+      <div class="theme-card">
+        <i class="fas fa-balance-scale"></i>
+        <h4>Justice Sociale</h4>
+        <p>Droits humains, équité, solidarité communautaire et défense des plus vulnérables.</p>
+      </div>
+      <div class="theme-card">
+        <i class="fas fa-leaf"></i>
+        <h4>Environnement</h4>
+        <p>Écologie, gestion des ressources, développement durable et respect de la création.</p>
+      </div>
+      <div class="theme-card">
+        <i class="fas fa-handshake"></i>
+        <h4>Citoyenneté</h4>
+        <p>Engagement civique, responsabilité sociale, valeurs citoyennes et participation démocratique.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ÉMISSIONS -->
+<section class="emissions-section">
+  <div class="emissions-header">
+    <h3><i class="fas fa-microphone-alt"></i> Émissions Sociétales</h3>
+    <p>Nos programmes dédiés aux questions de société</p>
+  </div>
+  <div class="emissions-grid">
+    <div class="emission-card">
+      <h4>Économie et Sagesse</h4>
+      <p>
+        Émission hebdomadaire sur la gestion financière, l'entrepreneuriat 
+        et le développement économique selon les principes bibliques.
+      </p>
+      <div class="emission-schedule">
+        <i class="far fa-clock"></i> Mercredi 20h
+      </div>
+    </div>
+    <div class="emission-card">
+      <h4>Santé Divine</h4>
+      <p>
+        Programme sur la santé physique, mentale et spirituelle. 
+        Conseils pratiques, prévention et témoignages de guérison.
+      </p>
+      <div class="emission-schedule">
+        <i class="far fa-clock"></i> Jeudi 19h
+      </div>
+    </div>
+    <div class="emission-card">
+      <h4>Famille et Société</h4>
+      <p>
+        Émission familiale abordant l'éducation, les relations conjugales 
+        et les défis de la famille dans la société moderne.
+      </p>
+      <div class="emission-schedule">
+        <i class="far fa-clock"></i> Samedi 16h
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ACTIONS SOCIALES -->
+<section class="actions-section">
+  <div class="container">
+    <h3><i class="fas fa-hands-helping"></i> Nos Actions Sociales</h3>
+    <div class="actions-timeline">
+      <div class="action-item">
+        <div class="action-icon">
+          <i class="fas fa-book"></i>
+        </div>
+        <div class="action-content">
+          <h4>Programme de Bourses Scolaires</h4>
+          <p>Soutien à l'éducation des enfants démunis dans les communautés rurales du Togo.</p>
+        </div>
+      </div>
+      <div class="action-item">
+        <div class="action-icon">
+          <i class="fas fa-stethoscope"></i>
+        </div>
+        <div class="action-content">
+          <h4>Campagnes de Santé</h4>
+          <p>Organisation de consultations médicales gratuites dans les zones défavorisées.</p>
+        </div>
+      </div>
+      <div class="action-item">
+        <div class="action-icon">
+          <i class="fas fa-seedling"></i>
+        </div>
+        <div class="action-content">
+          <h4>Projets Environnementaux</h4>
+          <p>Campagnes de reboisement et sensibilisation à la protection de l'environnement.</p>
+        </div>
+      </div>
+      <div class="action-item">
+        <div class="action-icon">
+          <i class="fas fa-hands"></i>
+        </div>
+        <div class="action-content">
+          <h4>Aide aux Personnes Âgées</h4>
+          <p>Visites régulières et soutien matériel aux personnes âgées isolées.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h3>Light Radio 93.9 FM</h3>
+        <p>Radio chrétienne d'édification, d'espérance et de transformation.</p>
+        <div style="margin-top: 15px;">
+          <i class="fas fa-pray"></i> Une radio qui prie avec vous
+        </div>
+      </div>
+
+      <div>
+        <h3>Contact & Adresse</h3>
+        <p><i class="fas fa-map-marker-alt"></i> Lomé – Togo</p>
+        <p><i class="fas fa-phone"></i> +228 93 79 01 01</p>
+        <p><i class="fas fa-envelope"></i> contact@lightradiotogo.com</p>
+        <p><i class="fas fa-clock"></i> 24h/24, 7j/7</p>
+      </div>
+
+      <div>
+        <h3>Suivez-nous</h3>
+        <p>
+          <a href="#" style="color: white; margin-right: 15px; text-decoration: none;"><i class="fab fa-facebook"></i> Facebook</a><br>
+          <a href="#" style="color: white; margin-right: 15px; text-decoration: none;"><i class="fab fa-youtube"></i> YouTube</a><br>
+          <a href="#" style="color: white; margin-right: 15px; text-decoration: none;"><i class="fab fa-instagram"></i> Instagram</a><br>
+          <a href="#" style="color: white; text-decoration: none;"><i class="fab fa-tiktok"></i> TikTok</a>
+        </p>
+      </div>
+    </div>
+
+    <div class="copy">
+      © 2025 Light Radio 93.9 FM – Tous droits réservés | Une radio au service de Dieu et de la communauté
+    </div>
+  </div>
+</footer>
+
+<!-- WHATSAPP -->
+<a href="https://wa.me/22893790101" class="whatsapp" target="_blank">
+  <i class="fab fa-whatsapp"></i>
+</a>
+
+<!-- Scripts Société -->
+<script>
+  // Animation des cartes au chargement
+  document.addEventListener('DOMContentLoaded', function() {
+    // Animation des cartes thématiques
+    const thematiqueCards = document.querySelectorAll('.thematique-card');
+    thematiqueCards.forEach((card, index) => {
+      card.style.opacity = '0';
+      card.style.transform = 'translateY(30px)';
+      
+      setTimeout(() => {
+        card.style.transition = 'all 0.6s ease';
+        card.style.opacity = '1';
+        card.style.transform = 'translateY(0)';
+      }, 200 * index);
+    });
+    
+    // Animation des cartes de thèmes
+    const themeCards = document.querySelectorAll('.theme-card');
+    themeCards.forEach((card, index) => {
+      card.style.opacity = '0';
+      card.style.transform = 'scale(0.8)';
+      
+      setTimeout(() => {
+        card.style.transition = 'all 0.5s ease';
+        card.style.opacity = '1';
+        card.style.transform = 'scale(1)';
+      }, 100 * index);
+    });
+    
+    // Animation des actions sociales
+    const actionItems = document.querySelectorAll('.action-item');
+    actionItems.forEach((item, index) => {
+      item.style.opacity = '0';
+      item.style.transform = 'translateX(-50px)';
+      
+      setTimeout(() => {
+        item.style.transition = 'all 0.5s ease';
+        item.style.opacity = '1';
+        item.style.transform = 'translateX(0)';
+      }, 150 * index);
+    });
+  });
+</script>
+
+<script src="js/player.js"></script>
+
+</body>
+</html>

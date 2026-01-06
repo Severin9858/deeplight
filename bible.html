@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bible Chez Vous | Light Radio 93.9 FM</title>
+  <meta name="description" content="Lire la Bible complète, écouter la Bible audio, méditations et jeux bibliques sur Light Radio 93.9 FM">
+  
+  <!-- CSS principal -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  
+  <!-- CSS spécifique Bible -->
+  <style>
+    /* Styles spécifiques pour la Bible */
+    .bible-hero {
+      background: linear-gradient(rgba(27, 20, 100, 0.85), rgba(138, 43, 226, 0.85)),
+                  url('https://images.unsplash.com/photo-1544531586-fde5298cdd40?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+      background-size: cover;
+      background-position: center;
+      color: white;
+      text-align: center;
+      padding: 100px 20px;
+      margin-top: 0;
+      border-radius: 0 0 40px 40px;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .bible-hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: radial-gradient(circle at center, transparent 20%, rgba(0,0,0,0.3) 100%);
+    }
+    
+    .bible-hero h2 {
+      font-size: 3.5rem;
+      margin-bottom: 20px;
+      text-shadow: 3px 3px 6px rgba(0,0,0,0.3);
+      position: relative;
+      animation: fadeInUp 1s ease;
+    }
+    
+    .bible-hero p {
+      font-size: 1.5rem;
+      max-width: 800px;
+      margin: 0 auto;
+      position: relative;
+      animation: fadeInUp 1s ease 0.2s forwards;
+      opacity: 0;
+    }
+    
+    /* Lecteur Bible amélioré */
+    .bible-reader {
+      background: white;
+      border-radius: 25px;
+      padding: 40px;
+      max-width: 1200px;
+      margin: 60px auto;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .bible-reader::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: linear-gradient(to right, var(--accent-orange), var(--purple));
+    }
+    
+    .bible-reader h3 {
+      color: var(--primary-blue);
+      font-size: 2rem;
+      text-align: center;
+      margin-bottom: 30px;
+    }
+    
+    .bible-selectors {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      margin-bottom: 30px;
+    }
+    
+    .bible-select {
+      padding: 15px;
+      border: 2px solid var(--primary-blue);
+      border-radius: 15px;
+      font-size: 1.1rem;
+      color: var(--primary-blue);
+      background: white;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    
+    .bible-select:focus {
+      outline: none;
+      border-color: var(--accent-orange);
+      box-shadow: 0 0 0 3px rgba(255, 165, 0, 0.1);
+    }
+    
+    .bible-select option {
+      padding: 10px;
+    }
+    
+    .verses-container {
+      background: var(--light-bg);
+      border-radius: 15px;
+      padding: 30px;
+      margin-top: 20px;
+      min-height: 300px;
+      max-height: 500px;
+      overflow-y: auto;
+      border-left: 5px solid var(--accent-orange);
+    }
+    
+    .verse {
+      margin-bottom: 25px;
+      padding-bottom: 25px;
+      border-bottom: 1px solid rgba(0,0,0,0.05);
+    }
+    
+    .verse-number {
+      display: inline-block;
+      background: var(--primary-blue);
+      color: white;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      text-align: center;
+      line-height: 30px;
+      font-size: 0.9rem;
+      font-weight: bold;
+      margin-right: 15px;
+    }
+    
+    .verse-text {
+      font-size: 1.2rem;
+      line-height: 1.8;
+      color: var(--gray-dark);
+    }
+    
+    .verse-reference {
+      display: block;
+      color: var(--accent-orange);
+      font-weight: bold;
+      margin-top: 10px;
+      font-size: 0.9rem;
+      text-align: right;
+    }
+    
+    .bible-controls {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 30px;
+      gap: 15px;
+    }
+    
+    .bible-btn {
+      background: linear-gradient(135deg, var(--accent-orange) 0%, var(--light-orange) 100%);
+      color: white;
+      border: none;
+      padding: 12px 25px;
+      border-radius: 25px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 1;
+      justify-content: center;
+    }
+    
+    .bible-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 20px rgba(255, 165, 0, 0.3);
+    }
+    
+    .bible-btn.secondary {
+      background: var(--primary-blue);
+    }
+    
+    /* Section caractéristiques */
+    .bible-features {
+      max-width: 1200px;
+      margin: 60px auto;
+      padding: 0 20px;
+    }
+    
+    .bible-features h3 {
+      color: var(--primary-blue);
+      font-size: 2.2rem;
+      text-align: center;
+      margin-bottom: 40px;
+    }
+    
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+    }
+    
+    .feature-card {
+      background: white;
+      border-radius: 20px;
+      padding: 30px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+      transition: all 0.3s ease;
+      border-top: 5px solid var(--accent-orange);
+    }
+    
+    .feature-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+    }
+    
+    .feature-icon {
+      font-size: 3rem;
+      color: var(--primary-blue);
+      margin-bottom: 20px;
+      display: block;
+    }
+    
+    .feature-card h4 {
+      color: var(--primary-blue);
+      font-size: 1.5rem;
+      margin-bottom: 15px;
+    }
+    
+    .feature-card p {
+      color: var(--gray-medium);
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+    
+    .feature-btn {
+      background: var(--primary-blue);
+      color: white;
+      border: none;
+      padding: 10px 25px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+    
+    .feature-btn:hover {
+      background: var(--secondary-blue);
+      transform: scale(1.05);
+    }
+    
+    /* Verset du jour */
+    .verse-of-day {
+      background: linear-gradient(135deg, var(--primary-blue) 0%, var(--secondary-blue) 100%);
+      border-radius: 25px;
+      padding: 40px;
+      color: white;
+      max-width: 1200px;
+      margin: 60px auto;
+      box-shadow: 0 15px 40px rgba(27, 20, 100, 0.2);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .verse-of-day::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: linear-gradient(to right, var(--accent-orange), var(--purple));
+    }
+    
+    .verse-of-day-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 30px;
+    }
+    
+    .verse-of-day-header h3 {
+      color: var(--accent-orange);
+      font-size: 2rem;
+    }
+    
+    .verse-of-day-content {
+      text-align: center;
+      padding: 20px;
+    }
+    
+    .verse-of-day-text {
+      font-size: 1.8rem;
+      line-height: 1.6;
+      font-style: italic;
+      margin-bottom: 20px;
+      color: white;
+    }
+    
+    .verse-of-day-reference {
+      font-size: 1.2rem;
+      color: var(--accent-orange);
+      font-weight: bold;
+      margin-bottom: 30px;
+    }
+    
+    .verse-actions {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+    
+    .verse-action-btn {
+      background: rgba(255, 255, 255, 0.1);
+      color: white;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 10px 20px;
+      border-radius: 20px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    .verse-action-btn:hover {
+      background: var(--accent-orange);
+      transform: translateY(-3px);
+    }
+    
+    /* Section audio Bible */
+    .audio-bible {
+      background: white;
+      border-radius: 25px;
+      padding: 40px;
+      max-width: 1200px;
+      margin: 60px auto;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .audio-bible::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: linear-gradient(to right, var(--accent-orange), var(--purple));
+    }
+    
+    .audio-bible h3 {
+      color: var(--primary-blue);
+      font-size: 2rem;
+      text-align: center;
+      margin-bottom: 30px;
+    }
+    
+    .audio-player {
+      background: var(--light-bg);
+      border-radius: 20px;
+      padding: 30px;
+      margin-top: 20px;
+    }
+    
+    .audio-controls {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      margin-top: 20px;
+    }
+    
+    .audio-btn {
+      background: var(--accent-orange);
+      color: white;
+      border: none;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 1.2rem;
+      transition: all 0.3s ease;
+    }
+    
+    .audio-btn:hover {
+      background: var(--light-orange);
+      transform: scale(1.1);
+    }
+    
+    .audio-progress {
+      flex: 1;
+      height: 8px;
+      background: rgba(0,0,0,0.1);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    
+    .audio-progress-bar {
+      height: 100%;
+      background: var(--accent-orange);
+      width: 30%;
+      transition: width 0.3s ease;
+    }
+    
+    /* Responsive */
+    @media (max-width: 768px) {
+      .bible-hero h2 {
+        font-size: 2.5rem;
+      }
+      
+      .bible-hero p {
+        font-size: 1.2rem;
+      }
+      
+      .bible-selectors {
+        grid-template-columns: 1fr;
+      }
+      
+      .bible-reader {
+        padding: 30px 20px;
+        margin: 40px 15px;
+      }
+      
+      .bible-controls {
+        flex-direction: column;
+      }
+      
+      .features-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .verse-of-day {
+        padding: 30px 20px;
+        margin: 40px 15px;
+      }
+      
+      .verse-of-day-text {
+        font-size: 1.4rem;
+      }
+      
+      .audio-bible {
+        padding: 30px 20px;
+        margin: 40px 15px;
+      }
+      
+      .audio-controls {
+        flex-direction: column;
+        align-items: stretch;
+      }
+    }
+    
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- BADGE LIVE -->
+<div class="live-badge">
+  <i class="fas fa-broadcast-tower"></i> EN DIRECT
+</div>
+
+<!-- HEADER -->
+<header>
+  <div class="container">
+    <div class="branding">
+      <img src="images/logoradio.jpg" alt="Light Radio 93.9 FM">
+      <h1>Light Radio <span>93.9 FM</span></h1>
+    </div>
+
+    <nav>
+      <ul>
+        <li><a href="index.html">HOME</a></li>
+        <li><a href="programmes.html">PROGRAMMES</a></li>
+        <li><a href="equipe.html">NOTRE ÉQUIPE</a></li>
+        <li><a href="replay.html">REPLAY</a></li>
+        <li><a href="evenements.html">ÉVÉNEMENTS</a></li>
+        <li><a href="bible.html" class="active">BIBLE CHEZ VOUS</a></li>
+        <li><a href="catalogue.html">CATALOGUE</a></li>
+        <li><a href="audimat.html">AUDIMAT</a></li>
+        <li><a href="societe.html">SOCIÉTÉ</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="bible-hero">
+  <div class="container">
+    <h2>Bible Chez Vous</h2>
+    <p>La Parole de Dieu accessible partout, à tout moment</p>
+  </div>
+</section>
+
+<!-- VERSET DU JOUR -->
+<section class="verse-of-day">
+  <div class="container">
+    <div class="verse-of-day-header">
+      <h3><i class="fas fa-star"></i> Verset du Jour</h3>
+      <div style="color: var(--accent-orange); font-weight: bold;">
+        <i class="fas fa-calendar-alt"></i> 15 Mars 2025
+      </div>
+    </div>
+    
+    <div class="verse-of-day-content">
+      <p class="verse-of-day-text">
+        "Car Dieu a tant aimé le monde qu'il a donné son Fils unique, afin que quiconque croit en lui ne périsse point, mais qu'il ait la vie éternelle."
+      </p>
+      <p class="verse-of-day-reference">Jean 3:16</p>
+      
+      <div class="verse-actions">
+        <button class="verse-action-btn">
+          <i class="fas fa-share-alt"></i> Partager
+        </button>
+        <button class="verse-action-btn">
+          <i class="fas fa-copy"></i> Copier
+        </button>
+        <button class="verse-action-btn">
+          <i class="fas fa-volume-up"></i> Écouter
+        </button>
+        <button class="verse-action-btn">
+          <i class="fas fa-bookmark"></i> Sauvegarder
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LECTEUR BIBLE -->
+<section class="bible-reader">
+  <div class="container">
+    <h3><i class="fas fa-book-open"></i> Bible Interactive</h3>
+    
+    <div class="bible-selectors">
+      <select id="testament" class="bible-select">
+        <option value="">📚 Choisir le Testament</option>
+        <option value="old">Ancien Testament</option>
+        <option value="new">Nouveau Testament</option>
+      </select>
+      
+      <select id="book" class="bible-select">
+        <option value="">📘 Choisir le Livre</option>
+        <!-- Les options seront ajoutées dynamiquement -->
+      </select>
+      
+      <select id="chapter" class="bible-select">
+        <option value="">📖 Choisir le Chapitre</option>
+        <!-- Les options seront ajoutées dynamiquement -->
+      </select>
+    </div>
+    
+    <div class="verses-container" id="verses">
+      <p style="color: #666; text-align: center; padding: 50px;">
+        Sélectionnez un livre et un chapitre pour lire les versets.
+      </p>
+    </div>
+    
+    <div class="bible-controls">
+      <button class="bible-btn" id="prevChapter">
+        <i class="fas fa-arrow-left"></i> Chapitre précédent
+      </button>
+      <button class="bible-btn secondary" id="audioToggle">
+        <i class="fas fa-volume-up"></i> Écouter ce chapitre
+      </button>
+      <button class="bible-btn" id="nextChapter">
+        Chapitre suivant <i class="fas fa-arrow-right"></i>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- AUDIO BIBLE -->
+<section class="audio-bible">
+  <div class="container">
+    <h3><i class="fas fa-headphones"></i> Bible Audio</h3>
+    <p style="text-align: center; color: var(--gray-medium); margin-bottom: 20px;">
+      Écoutez la Parole de Dieu en audio pendant vos déplacements
+    </p>
+    
+    <div class="audio-player">
+      <h4 style="color: var(--primary-blue); margin-bottom: 15px;">Évangile selon Jean - Chapitre 1</h4>
+      <div class="audio-controls">
+        <button class="audio-btn" id="audioPlay">
+          <i class="fas fa-play"></i>
+        </button>
+        <div class="audio-progress">
+          <div class="audio-progress-bar"></div>
+        </div>
+        <div style="color: var(--gray-medium); font-weight: bold;">
+          <span id="currentTime">0:00</span> / <span id="totalTime">5:24</span>
+        </div>
+      </div>
+      <div style="margin-top: 15px; color: var(--gray-medium); font-size: 0.9rem;">
+        <i class="fas fa-info-circle"></i> Version audio: Louis Segond 1910
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CARACTÉRISTIQUES -->
+<section class="bible-features">
+  <div class="container">
+    <h3>Nos Services Bibliques</h3>
+    
+    <div class="features-grid">
+      <div class="feature-card">
+        <i class="fas fa-book feature-icon"></i>
+        <h4>Lire la Bible Complète</h4>
+        <p>
+          Accédez à l'Ancien et au Nouveau Testament pour votre lecture 
+          et méditation quotidienne. Navigation intuitive et recherche facile.
+        </p>
+        <button class="feature-btn">Commencer la lecture</button>
+      </div>
+      
+      <div class="feature-card">
+        <i class="fas fa-headphones-alt feature-icon"></i>
+        <h4>Bible Audio</h4>
+        <p>
+          Écoutez la Parole de Dieu en audio pour méditer à la maison, 
+          au travail ou en déplacement. Version audio complète disponible.
+        </p>
+        <button class="feature-btn">Écouter maintenant</button>
+      </div>
+      
+      <div class="feature-card">
+        <i class="fas fa-gamepad feature-icon"></i>
+        <h4>Jeux Bibliques</h4>
+        <p>
+          Quiz, questions-réponses et jeux éducatifs pour enfants, 
+          jeunes et adultes. Apprenez les Écritures en vous amusant.
+        </p>
+        <button class="feature-btn">Jouer maintenant</button>
+      </div>
+      
+      <div class="feature-card">
+        <i class="fas fa-graduation-cap feature-icon"></i>
+        <h4>Enseignements Bibliques</h4>
+        <p>
+          Approfondissez votre compréhension de la Bible avec des 
+          enseignements clairs et pratiques. Études thématiques disponibles.
+        </p>
+        <button class="feature-btn">Voir les enseignements</button>
+      </div>
+      
+      <div class="feature-card">
+        <i class="fas fa-download feature-icon"></i>
+        <h4>Téléchargements</h4>
+        <p>
+          Téléchargez des Bibles PDF, méditations, plans de lecture 
+          et supports chrétiens. Ressources gratuites pour votre croissance.
+        </p>
+        <button class="feature-btn">Télécharger</button>
+      </div>
+      
+      <div class="feature-card">
+        <i class="fas fa-calendar-check feature-icon"></i>
+        <h4>Plans de Lecture</h4>
+        <p>
+          Suivez des plans de lecture biblique structurés. 
+          Parcours thématiques, lecture annuelle ou études ciblées.
+        </p>
+        <button class="feature-btn">Choisir un plan</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h3>Light Radio 93.9 FM</h3>
+        <p>Radio chrétienne d'édification, d'espérance et de transformation.</p>
+        <div style="margin-top: 15px;">
+          <i class="fas fa-pray"></i> Une radio qui prie avec vous
+        </div>
+      </div>
+
+      <div>
+        <h3>Contact & Adresse</h3>
+        <p><i class="fas fa-map-marker-alt"></i> Lomé – Togo</p>
+        <p><i class="fas fa-phone"></i> +228 93 79 01 01</p>
+        <p><i class="fas fa-envelope"></i> contact@lightradiotogo.com</p>
+        <p><i class="fas fa-clock"></i> 24h/24, 7j/7</p>
+      </div>
+
+      <div>
+        <h3>Suivez-nous</h3>
+        <p>
+          <a href="#" style="color: white; margin-right: 15px; text-decoration: none;"><i class="fab fa-facebook"></i> Facebook</a><br>
+          <a href="#" style="color: white; margin-right: 15px; text-decoration: none;"><i class="fab fa-youtube"></i> YouTube</a><br>
+          <a href="#" style="color: white; margin-right: 15px; text-decoration: none;"><i class="fab fa-instagram"></i> Instagram</a><br>
+          <a href="#" style="color: white; text-decoration: none;"><i class="fab fa-tiktok"></i> TikTok</a>
+        </p>
+      </div>
+    </div>
+
+    <div class="copy">
+      © 2025 Light Radio 93.9 FM – Tous droits réservés | Une radio au service de Dieu et de la communauté
+    </div>
+  </div>
+</footer>
+
+<!-- WHATSAPP -->
+<a href="https://wa.me/22893790101" class="whatsapp" target="_blank">
+  <i class="fab fa-whatsapp"></i>
+</a>
+
+<!-- Scripts Bible -->
+<script>
+  // Données bibliques simplifiées pour la démonstration
+  const bibleData = {
+    old: [
+      { name: "Genèse", chapters: 50 },
+      { name: "Exode", chapters: 40 },
+      { name: "Lévitique", chapters: 27 },
+      { name: "Nombres", chapters: 36 },
+      { name: "Deutéronome", chapters: 34 },
+      { name: "Josué", chapters: 24 },
+      { name: "Juges", chapters: 21 },
+      { name: "Ruth", chapters: 4 },
+      { name: "1 Samuel", chapters: 31 },
+      { name: "2 Samuel", chapters: 24 }
+    ],
+    new: [
+      { name: "Matthieu", chapters: 28 },
+      { name: "Marc", chapters: 16 },
+      { name: "Luc", chapters: 24 },
+      { name: "Jean", chapters: 21 },
+      { name: "Actes", chapters: 28 },
+      { name: "Romains", chapters: 16 },
+      { name: "1 Corinthiens", chapters: 16 },
+      { name: "2 Corinthiens", chapters: 13 },
+      { name: "Galates", chapters: 6 },
+      { name: "Éphésiens", chapters: 6 }
+    ]
+  };
+
+  // Éléments DOM
+  const testamentSelect = document.getElementById('testament');
+  const bookSelect = document.getElementById('book');
+  const chapterSelect = document.getElementById('chapter');
+  const versesContainer = document.getElementById('verses');
+  const prevChapterBtn = document.getElementById('prevChapter');
+  const nextChapterBtn = document.getElementById('nextChapter');
+  const audioToggleBtn = document.getElementById('audioToggle');
+
+  // Versets de démonstration
+  const demoVerses = [
+    "Au commencement, Dieu créa les cieux et la terre.",
+    "La terre était informe et vide: il y avait des ténèbres à la surface de l'abîme, et l'esprit de Dieu se mouvait au-dessus des eaux.",
+    "Dieu dit: Que la lumière soit! Et la lumière fut.",
+    "Dieu vit que la lumière était bonne; et Dieu sépara la lumière d'avec les ténèbres.",
+    "Dieu appela la lumière jour, et il appela les ténèbres nuit. Ainsi, il y eut un soir, et il y eut un matin: ce fut le premier jour."
+  ];
+
+  // Initialisation
+  document.addEventListener('DOMContentLoaded', function() {
+    // Mise à jour des livres quand le testament change
+    testamentSelect.addEventListener('change', function() {
+      updateBooks();
+    });
+    
+    // Mise à jour des chapitres quand le livre change
+    bookSelect.addEventListener('change', function() {
+      updateChapters();
+      loadVerses();
+    });
+    
+    // Mise à jour des versets quand le chapitre change
+    chapterSelect.addEventListener('change', loadVerses);
+    
+    // Navigation entre chapitres
+    prevChapterBtn.addEventListener('click', goToPrevChapter);
+    nextChapterBtn.addEventListener('click', goToNextChapter);
+    
+    // Audio toggle
+    audioToggleBtn.addEventListener('click', toggleAudio);
+    
+    // Initialiser les livres
+    updateBooks();
+  });
+
+  function updateBooks() {
+    const testament = testamentSelect.value;
+    bookSelect.innerHTML = '<option value="">📘 Choisir le Livre</option>';
+    chapterSelect.innerHTML = '<option value="">📖 Choisir le Chapitre</option>';
+    versesContainer.innerHTML = '<p style="color: #666; text-align: center; padding: 50px;">Sélectionnez un livre et un chapitre pour lire les versets.</p>';
+    
+    if (testament && bibleData[testament]) {
+      bibleData[testament].forEach((book, index) => {
+        const option = document.createElement('option');
+        option.value = index;
+        option.textContent = book.name;
+        bookSelect.appendChild(option);
+      });
+    }
+  }
+
+  function updateChapters() {
+    const testament = testamentSelect.value;
+    const bookIndex = bookSelect.value;
+    
+    chapterSelect.innerHTML = '<option value="">📖 Choisir le Chapitre</option>';
+    
+    if (testament && bookIndex !== '' && bibleData[testament][bookIndex]) {
+      const chapters = bibleData[testament][bookIndex].chapters;
+      
+      for (let i = 1; i <= chapters; i++) {
+        const option = document.createElement('option');
+        option.value = i;
+        option.textContent = `Chapitre ${i}`;
+        chapterSelect.appendChild(option);
+      }
+    }
+  }
+
+  function loadVerses() {
+    const testament = testamentSelect.value;
+    const bookIndex = bookSelect.value;
+    const chapter = chapterSelect.value;
+    
+    if (testament && bookIndex !== '' && chapter !== '') {
+      const bookName = bibleData[testament][bookIndex].name;
+      
+      versesContainer.innerHTML = '';
+      
+      // Ajouter un en-tête
+      const header = document.createElement('div');
+      header.style.cssText = 'text-align: center; margin-bottom: 30px; padding-bottom: 15px; border-bottom: 2px solid var(--accent-orange);';
+      header.innerHTML = `<h4 style="color: var(--primary-blue); margin: 0;">${bookName} - Chapitre ${chapter}</h4>`;
+      versesContainer.appendChild(header);
+      
+      // Ajouter les versets
+      demoVerses.forEach((verseText, index) => {
+        const verseElement = document.createElement('div');
+        verseElement.className = 'verse';
+        verseElement.innerHTML = `
+          <span class="verse-number">${index + 1}</span>
+          <span class="verse-text">${verseText}</span>
+          <span class="verse-reference">${bookName} ${chapter}:${index + 1}</span>
+        `;
+        versesContainer.appendChild(verseElement);
+      });
+      
+      // Faire défiler vers le haut
+      versesContainer.scrollTop = 0;
+    }
+  }
+
+  function goToPrevChapter() {
+    const currentChapter = parseInt(chapterSelect.value);
+    if (currentChapter > 1) {
+      chapterSelect.value = currentChapter - 1;
+      loadVerses();
+    }
+  }
+
+  function goToNextChapter() {
+    const testament = testamentSelect.value;
+    const bookIndex = bookSelect.value;
+    
+    if (testament && bookIndex !== '') {
+      const maxChapters = bibleData[testament][bookIndex].chapters;
+      const currentChapter = parseInt(chapterSelect.value);
+      
+      if (currentChapter < maxChapters) {
+        chapterSelect.value = currentChapter + 1;
+        loadVerses();
+      }
+    }
+  }
+
+  function toggleAudio() {
+    const isPlaying = audioToggleBtn.innerHTML.includes('Arrêter');
+    
+    if (isPlaying) {
+      audioToggleBtn.innerHTML = '<i class="fas fa-volume-up"></i> Écouter ce chapitre';
+      audioToggleBtn.style.background = 'var(--primary-blue)';
+    } else {
+      const testament = testamentSelect.value;
+      const bookIndex = bookSelect.value;
+      const chapter = chapterSelect.value;
+      
+      if (testament && bookIndex !== '' && chapter !== '') {
+        const bookName = bibleData[testament][bookIndex].name;
+        audioToggleBtn.innerHTML = '<i class="fas fa-stop"></i> Arrêter l\'audio';
+        audioToggleBtn.style.background = 'var(--accent-orange)';
+        
+        // Simuler la lecture audio
+        alert(`Lecture audio commencée: ${bookName} Chapitre ${chapter}`);
+      } else {
+        alert('Veuillez sélectionner un livre et un chapitre d\'abord.');
+      }
+    }
+  }
+  
+  // Gestion du lecteur audio
+  const audioPlayBtn = document.getElementById('audioPlay');
+  let isAudioPlaying = false;
+  
+  audioPlayBtn.addEventListener('click', function() {
+    if (isAudioPlaying) {
+      audioPlayBtn.innerHTML = '<i class="fas fa-play"></i>';
+      audioPlayBtn.style.background = 'var(--accent-orange)';
+      isAudioPlaying = false;
+    } else {
+      audioPlayBtn.innerHTML = '<i class="fas fa-pause"></i>';
+      audioPlayBtn.style.background = 'var(--light-orange)';
+      isAudioPlaying = true;
+    }
+  });
+</script>
+
+<script src="js/player.js"></script>
+
+</body>
+</html>

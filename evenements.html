@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Événements | Light Radio 93.9 FM</title>
+  <meta name="description" content="Découvrez les événements de Light Radio 93.9 FM - Concerts, conférences, actions sociales et activités chrétiennes">
+  
+  <!-- CSS principal -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  
+  <!-- CSS spécifique événements -->
+  <style>
+    /* Styles spécifiques pour les événements */
+    .events-hero {
+      background: linear-gradient(rgba(27, 20, 100, 0.85), rgba(138, 43, 226, 0.85)),
+                  url('https://images.unsplash.com/photo-1540575467063-178a50c2df87?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+      background-size: cover;
+      background-position: center;
+      color: white;
+      text-align: center;
+      padding: 100px 20px;
+      margin-top: 0;
+      border-radius: 0 0 40px 40px;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .events-hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: radial-gradient(circle at center, transparent 20%, rgba(0,0,0,0.3) 100%);
+    }
+    
+    .events-hero h2 {
+      font-size: 3.5rem;
+      margin-bottom: 20px;
+      text-shadow: 3px 3px 6px rgba(0,0,0,0.3);
+      position: relative;
+      animation: fadeInUp 1s ease;
+    }
+    
+    .events-hero p {
+      font-size: 1.5rem;
+      max-width: 800px;
+      margin: 0 auto;
+      position: relative;
+      animation: fadeInUp 1s ease 0.2s forwards;
+      opacity: 0;
+    }
+    
+    /* Filtres par catégorie */
+    .events-filters {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin: 40px auto;
+      max-width: 1200px;
+      padding: 0 20px;
+    }
+    
+    .event-filter-btn {
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--primary-blue);
+      border: 2px solid var(--primary-blue);
+      padding: 12px 25px;
+      border-radius: 30px;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+    
+    .event-filter-btn:hover,
+    .event-filter-btn.active {
+      background: var(--primary-blue);
+      color: white;
+      transform: translateY(-3px);
+      box-shadow: 0 10px 20px rgba(27, 20, 100, 0.2);
+    }
+    
+    /* Grille des événements */
+    .events-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+      gap: 30px;
+      max-width: 1200px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+    
+    /* Carte événement améliorée */
+    .event-card {
+      background: white;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      transition: all 0.3s ease;
+      position: relative;
+    }
+    
+    .event-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+    }
+    
+    .event-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: linear-gradient(to right, var(--accent-orange), var(--purple));
+    }
+    
+    .event-image {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    
+    .event-card:hover .event-image {
+      transform: scale(1.05);
+    }
+    
+    .event-content {
+      padding: 25px;
+      text-align: center;
+    }
+    
+    .event-category {
+      position: absolute;
+      top: 15px;
+      left: 15px;
+      background: var(--primary-blue);
+      color: white;
+      padding: 6px 12px;
+      border-radius: 15px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      z-index: 1;
+    }
+    
+    .event-date {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      background: var(--accent-orange);
+      color: white;
+      padding: 8px 12px;
+      border-radius: 15px;
+      font-size: 0.9rem;
+      font-weight: bold;
+      z-index: 1;
+      text-align: center;
+      line-height: 1.2;
+    }
+    
+    .event-title {
+      color: var(--primary-blue);
+      font-size: 1.5rem;
+      margin-bottom: 15px;
+      font-weight: bold;
+    }
+    
+    .event-desc {
+      color: var(--gray-medium);
+      font-size: 1rem;
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+    
+    .event-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: var(--gray-medium);
+      font-size: 0.9rem;
+      margin-bottom: 20px;
+      padding-top: 15px;
+      border-top: 1px solid var(--gray-light);
+    }
+    
+    .event-btn {
+      background: linear-gradient(135deg, var(--accent-orange) 0%, var(--light-orange) 100%);
+      color: white;
+      border: none;
+      padding: 12px 30px;
+      border-radius: 25px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    .event-btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 10px 20px rgba(255, 165, 0, 0.3);
+    }
+    
+    /* Section événement à venir */
+    .upcoming-event {
+      background: linear-gradient(135deg, var(--primary-blue) 0%, var(--secondary-blue) 100%);
+      border-radius: 25px;
+      padding: 40px;
+      color: white;
+      max-width: 1200px;
+      margin: 60px auto;
+      box-shadow: 0 15px 40px rgba(27, 20, 100, 0.2);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .upcoming-event::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: linear-gradient(to right, var(--accent-orange), var(--purple));
+    }
+    
+    .upcoming-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 30px;
+    }
+    
+    .upcoming-header h3 {
+      color: var(--accent-orange);
+      font-size: 2rem;
+    }
+    
+    .countdown {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 15px 25px;
+      border-radius: 15px;
+      text-align: center;
+      backdrop-filter: blur(10px);
+    }
+    
+    .countdown-number {
+      font-size: 1.8rem;
+      font-weight: bold;
+      color: var(--accent-orange);
+    }
+    
+    .upcoming-content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+    
+    @media (max-width: 768px) {
+      .upcoming-content {
+        grid-template-columns: 1fr;
+      }
+    }
+    
+    .upcoming-details h4 {
+      font-size: 1.8rem;
+      margin-bottom: 20px;
+      color: white;
+    }
+    
+    .upcoming-details ul {
+      list-style: none;
+      padding: 0;
+    }
+    
+    .upcoming-details li {
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    .upcoming-details i {
+      color: var(--accent-orange);
+    }
+    
+    .upcoming-btn {
+      background: var(--accent-orange);
+      color: white;
+      border: none;
+      padding: 15px 35px;
+      border-radius: 30px;
+      font-size: 1.1rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      margin-top: 20px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    .upcoming-btn:hover {
+      background: var(--light-orange);
+      transform: translateY(-3px);
+      box-shadow: 0 10px 20px rgba(255, 165, 0, 0.3);
+    }
+    
+    /* Calendrier des événements */
+    .calendar-section {
+      max-width: 1200px;
+      margin: 60px auto;
+      padding: 0 20px;
+    }
+    
+    .calendar-header {
+      background: linear-gradient(135deg, var(--primary-blue) 0%, var(--secondary-blue) 100%);
+      color: white;
+      padding: 25px;
+      border-radius: 25px 25px 0 0;
+      text-align: center;
+      margin-bottom: 0;
+    }
+    
+    .calendar-header h3 {
+      color: var(--accent-orange);
+      font-size: 2rem;
+    }
+    
+    .calendar-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      background: white;
+      padding: 30px;
+      border-radius: 0 0 25px 25px;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+    }
+    
+    .calendar-month {
+      text-align: center;
+    }
+    
+    .month-header {
+      background: var(--primary-blue);
+      color: white;
+      padding: 15px;
+      border-radius: 10px 10px 0 0;
+      font-weight: bold;
+      font-size: 1.2rem;
+    }
+    
+    .month-events {
+      background: var(--light-bg);
+      padding: 20px;
+      border-radius: 0 0 10px 10px;
+      min-height: 150px;
+    }
+    
+    .month-event {
+      background: white;
+      padding: 10px;
+      margin-bottom: 10px;
+      border-radius: 8px;
+      border-left: 4px solid var(--accent-orange);
+      text-align: left;
+    }
+    
+    /* Formulaire d'inscription */
+    .registration-section {
+      background: white;
+      border-radius: 25px;
+      padding: 40px;
+      max-width: 800px;
+      margin: 60px auto;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+    }
+    
+    .registration-section h3 {
+      color: var(--primary-blue);
+      font-size: 2rem;
+      text-align: center;
+      margin-bottom: 30px;
+    }
+    
+    .registration-form {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    
+    @media (max-width: 768px) {
+      .registration-form {
+        grid-template-columns: 1fr;
+      }
+    }
+    
+    .form-group {
+      margin-bottom: 20px;
+    }
+    
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--gray-dark);
+      font-weight: 600;
+    }
+    
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 12px 15px;
+      border: 2px solid var(--gray-light);
+      border-radius: 10px;
+      font-size: 1rem;
+      transition: all 0.3s ease;
+    }
+    
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--accent-orange);
+    }
+    
+    .full-width {
+      grid-column: 1 / -1;
+    }
+    
+    .submit-btn {
+      grid-column: 1 / -1;
+      background: linear-gradient(135deg, var(--accent-orange) 0%, var(--light-orange) 100%);
+      color: white;
+      border: none;
+      padding: 15px 40px;
+      border-radius: 25px;
+      font-size: 1.1rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      justify-self: center;
+    }
+    
+    .submit-btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 10px 20px rgba(255, 165, 0, 0.3);
+    }
+    
+    /* Responsive */
+    @media (max-width: 768px) {
+      .events-hero h2 {
+        font-size: 2.5rem;
+      }
+      
+      .events-hero p {
+        font-size: 1.2rem;
+      }
+      
+      .events-grid {
+        grid-template-columns: 1fr;
+        padding: 0 15px;
+      }
+      
+      .events-filters {
+        gap: 10px;
+        padding: 0 15px;
+      }
+      
+      .event-filter-btn {
+        padding: 10px 20px;
+        font-size: 14px;
+      }
+      
+      .upcoming-event {
+        padding: 30px 20px;
+        margin: 40px 15px;
+      }
+      
+      .upcoming-header {
+        flex-direction: column;
+        gap: 20px;
+        text-align: center;
+      }
+      
+      .calendar-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .registration-section {
+        padding: 30px 20px;
+        margin: 40px 15px;
+      }
+    }
+    
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- BADGE LIVE -->
+<div class="live-badge">
+  <i class="fas fa-broadcast-tower"></i> EN DIRECT
+</div>
+
+<!-- HEADER -->
+<header>
+  <div class="container">
+    <div class="branding">
+      <img src="images/logoradio.jpg" alt="Light Radio 93.9 FM">
+      <h1>Light Radio <span>93.9 FM</span></h1>
+    </div>
+
+    <nav>
+      <ul>
+        <li><a href="index.html">HOME</a></li>
+        <li><a href="programmes.html">PROGRAMMES</a></li>
+        <li><a href="equipe.html">NOTRE ÉQUIPE</a></li>
+        <li><a href="replay.html">REPLAY</a></li>
+        <li><a href="evenements.html" class="active">ÉVÉNEMENTS</a></li>
+        <li><a href="bible.html">BIBLE CHEZ VOUS</a></li>
+        <li><a href="catalogue.html">CATALOGUE</a></li>
+        <li><a href="audimat.html">AUDIMAT</a></li>
+        <li><a href="societe.html">SOCIÉTÉ</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="events-hero">
+  <div class="container">
+    <h2>Nos Événements</h2>
+    <p>Découvrez nos activités, rencontres et moments forts organisés par Light Radio</p>
+  </div>
+</section>
+
+<!-- FILTRES -->
+<div class="events-filters">
+  <button class="event-filter-btn active" onclick="filterEvents('all')">Tous les événements</button>
+  <button class="event-filter-btn" onclick="filterEvents('spiritual')">Spirituels</button>
+  <button class="event-filter-btn" onclick="filterEvents('musical')">Musicaux</button>
+  <button class="event-filter-btn" onclick="filterEvents('youth')">Jeunesse</button>
+  <button class="event-filter-btn" onclick="filterEvents('social')">Sociaux</button>
+</div>
+
+<!-- ÉVÉNEMENT À VENIR -->
+<section class="upcoming-event">
+  <div class="container">
+    <div class="upcoming-header">
+      <h3><i class="fas fa-star"></i> Événement à Venir</h3>
+      <div class="countdown">
+        <div class="countdown-number" id="countdownDays">15</div>
+        <div>Jours restants</div>
+      </div>
+    </div>
+    
+    <div class="upcoming-content">
+      <div class="upcoming-details">
+        <h4>Veillée de Prière Nationale</h4>
+        <p>Une nuit exceptionnelle de prière, louange et adoration pour toute la nation. Rejoignez-nous pour ce moment spirituel historique.</p>
+        
+        <ul>
+          <li><i class="fas fa-calendar"></i> <strong>Date :</strong> 15 Mars 2026</li>
+          <li><i class="fas fa-clock"></i> <strong>Heure :</strong> 20h00 - 06h00</li>
+          <li><i class="fas fa-map-marker-alt"></i> <strong>Lieu :</strong> Parc des Expositions, Lomé</li>
+          <li><i class="fas fa-broadcast-tower"></i> <strong>Diffusion :</strong> Direct sur Light Radio 93.9 FM</li>
+        </ul>
+        
+        <button class="upcoming-btn">
+          <i class="fas fa-ticket-alt"></i> S'inscrire gratuitement
+        </button>
+      </div>
+      
+      <div>
+        <img src="images/event-priere.jpg" alt="Veillée de prière" style="width: 100%; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.2);">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GRILLE DES ÉVÉNEMENTS -->
+<div class="events-grid" id="eventsContainer">
+  
+  <!-- ÉVÉNEMENT 1 -->
+  <div class="event-card" data-category="musical">
+    <div class="event-category">Concert</div>
+    <div class="event-date">28<br>Avr</div>
+    <img src="images/event-concert.jpg" alt="Concert Gospel Live" class="event-image">
+    <div class="event-content">
+      <h3 class="event-title">Concert Gospel Live</h3>
+      <p class="event-desc">
+        Soirée exceptionnelle avec les plus grands noms du gospel togolais et africain. 
+        Un moment de louange et d'adoration inoubliable.
+      </p>
+      <div class="event-meta">
+        <span><i class="fas fa-users"></i> 500+ places</span>
+        <span><i class="fas fa-money-bill-wave"></i> Entrée libre</span>
+      </div>
+      <button class="event-btn">
+        <i class="fas fa-info-circle"></i> Plus d'infos
+      </button>
+    </div>
+  </div>
+  
+  <!-- ÉVÉNEMENT 2 -->
+  <div class="event-card" data-category="youth">
+    <div class="event-category">Jeunesse</div>
+    <div class="event-date">10<br>Mai</div>
+    <img src="images/event-jeunesse.jpg" alt="Forum jeunesse" class="event-image">
+    <div class="event-content">
+      <h3 class="event-title">Forum de la Jeunesse Chrétienne</h3>
+      <p class="event-desc">
+        Conférences, ateliers pratiques et moments d'échange pour équiper et inspirer 
+        la nouvelle génération de leaders chrétiens.
+      </p>
+      <div class="event-meta">
+        <span><i class="fas fa-user-graduate"></i> 15-30 ans</span>
+        <span><i class="fas fa-clock"></i> 2 jours</span>
+      </div>
+      <button class="event-btn">
+        <i class="fas fa-info-circle"></i> Plus d'infos
+      </button>
+    </div>
+  </div>
+  
+  <!-- ÉVÉNEMENT 3 -->
+  <div class="event-card" data-category="youth">
+    <div class="event-category">Formation</div>
+    <div class="event-date">02<br>Juin</div>
+    <img src="images/event-formation.jpg" alt="Formation communication" class="event-image">
+    <div class="event-content">
+      <h3 class="event-title">Formation Communication & Médias</h3>
+      <p class="event-desc">
+        Ateliers pratiques pour les passionnés de radio, journalisme et communication. 
+        Apprenez des professionnels du secteur médiatique.
+      </p>
+      <div class="event-meta">
+        <span><i class="fas fa-chalkboard-teacher"></i> Ateliers pratiques</span>
+        <span><i class="fas fa-certificate"></i> Certificat</span>
+      </div>
+      <button class="event-btn">
+        <i class="fas fa-info-circle"></i> Plus d'infos
+      </button>
+    </div>
+  </div>
+  
+  <!-- ÉVÉNEMENT 4 -->
+  <div class="event-card" data-category="social">
+    <div class="event-category">Social</div>
+    <div class="event-date">18<br>Juin</div>
+    <img src="images/event-solidarite.jpg" alt="Action sociale" class="event-image">
+    <div class="event-content">
+      <h3 class="event-title">Action Sociale & Solidarité</h3>
+      <p class="event-desc">
+        Grande journée de solidarité au profit des plus démunis. Distribution de kits 
+        scolaires, denrées alimentaires et soins médicaux.
+      </p>
+      <div class="event-meta">
+        <span><i class="fas fa-hands-helping"></i> Bénévolat</span>
+        <span><i class="fas fa-heart"></i> Humanitaire</span>
+      </div>
+      <button class="event-btn">
+        <i class="fas fa-info-circle"></i> Plus d'infos
+      </button>
+    </div>
+  </div>
+  
+  <!-- ÉVÉNEMENT 5 -->
+  <div class="event-card" data-category="spiritual">
+    <div class="event-category">Spirituel</div>
+    <div class="event-date">25<br>Juil</div>
+    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Conférence spirituelle" class="event-image">
+    <div class="event-content">
+      <h3 class="event-title">Conférence sur la Famille Chrétienne</h3>
+      <p class="event-desc">
+        Enseignements pratiques pour construire des familles solides selon les 
+        principes bibliques. Couples, parents et célibataires sont les bienvenus.
+      </p>
+      <div class="event-meta">
+        <span><i class="fas fa-home"></i> Familles</span>
+        <span><i class="fas fa-clock"></i> 1 journée</span>
+      </div>
+      <button class="event-btn">
+        <i class="fas fa-info-circle"></i> Plus d'infos
+      </button>
+    </div>
+  </div>
+  
+  <!-- ÉVÉNEMENT 6 -->
+  <div class="event-card" data-category="musical">
+    <div class="event-category">Concert</div>
+    <div class="event-date">08<br>Août</div>
+    <img src="https://images.unsplash.com/photo-1511379938547-c1f69419868d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Festival gospel" class="event-image">
+    <div class="event-content">
+      <h3 class="event-title">Festival Gospel International</h3>
+      <p class="event-desc">
+        Trois jours de festival avec des artistes gospel venus de toute l'Afrique. 
+        Concerts, ateliers de chant et moments de partage spirituel.
+      </p>
+      <div class="event-meta">
+        <span><i class="fas fa-globe-africa"></i> Artistes internationaux</span>
+        <span><i class="fas fa-music"></i> 3 jours</span>
+      </div>
+      <button class="event-btn">
+        <i class="fas fa-info-circle"></i> Plus d'infos
+      </button>
+    </div>
+  </div>
+  
+</div>
+
+<!-- CALENDRIER DES ÉVÉNEMENTS -->
+<section class="calendar-section">
+  <div class="calendar-header">
+    <h3><i class="fas fa-calendar-alt"></i> Calendrier des Événements 2026</h3>
+    <p>Planifiez votre participation à nos activités</p>
+  </div>
+  <div class="calendar-grid">
+    <div class="calendar-month">
+      <div class="month-header">Mars 2026</div>
+      <div class="month-events">
+        <div class="month-event">
+          <strong>15 Mars</strong><br>
+          Veillée de Prière Nationale
+        </div>
+        <div class="month-event">
+          <strong>22 Mars</strong><br>
+          Formation des Intercesseurs
+        </div>
+      </div>
+    </div>
+    
+    <div class="calendar-month">
+      <div class="month-header">Avril 2026</div>
+      <div class="month-events">
+        <div class="month-event">
+          <strong>28 Avril</strong><br>
+          Concert Gospel Live
+        </div>
+        <div class="month-event">
+          <strong>5 Avril</strong><br>
+          Culte de Pâques Spécial
+        </div>
+      </div>
+    </div>
+    
+    <div class="calendar-month">
+      <div class="month-header">Mai 2026</div>
+      <div class="month-events">
+        <div class="month-event">
+          <strong>10 Mai</strong><br>
+          Forum Jeunesse Chrétienne
+        </div>
+        <div class="month-event">
+          <strong>25 Mai</strong><br>
+          Journée de la Femme Chrétienne
+        </div>
+      </div>
+    </div>
+    
+    <div class="calendar-month">
+      <div class="month-header">Juin 2026</div>
+      <div class="month-events">
+        <div class="month-event">
+          <strong>2 Juin</strong><br>
+          Formation Communication
+        </div>
+        <div class="month-event">
+          <strong>18 Juin</strong><br>
+          Action Sociale & Solidarité
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FORMULAIRE D'INSCRIPTION -->
+<section class="registration-section">
+  <div class="container">
+    <h3><i class="fas fa-edit"></i> Inscription aux Événements</h3>
+    <form class="registration-form">
+      <div class="form-group">
+        <label for="nom">Nom complet *</label>
+        <input type="text" id="nom" placeholder="Votre nom complet" required>
+      </div>
+      
+      <div class="form-group">
+        <label for="email">Adresse email *</label>
+        <input type="email" id="email" placeholder="votre@email.com" required>
+      </div>
+      
+      <div class="form-group">
+        <label for="telephone">Numéro de téléphone</label>
+        <input type="tel" id="telephone" placeholder="+228 XX XX XX XX">
+      </div>
+      
+      <div class="form-group">
+        <label for="event">Événement souhaité *</label>
+        <select id="event" required>
+          <option value="">Sélectionnez un événement</option>
+          <option value="priere">Veillée de Prière Nationale (15 Mars)</option>
+          <option value="concert">Concert Gospel Live (28 Avril)</option>
+          <option value="forum">Forum Jeunesse Chrétienne (10 Mai)</option>
+          <option value="formation">Formation Communication (2 Juin)</option>
+          <option value="social">Action Sociale (18 Juin)</option>
+        </select>
+      </div>
+      
+      <div class="form-group full-width">
+        <label for="message">Message (facultatif)</label>
+        <textarea id="message" rows="4" placeholder="Avez-vous des questions ou des besoins spécifiques ?"></textarea>
+      </div>
+      
+      <button type="submit" class="submit-btn">
+        <i class="fas fa-paper-plane"></i> Envoyer l'inscription
+      </button>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h3>Light Radio 93.9 FM</h3>
+        <p>Radio chrétienne d'édification, d'espérance et de transformation.</p>
+        <div style="margin-top: 15px;">
+          <i class="fas fa-pray"></i> Une radio qui prie avec vous
+        </div>
+      </div>
+
+      <div>
+        <h3>Contact & Adresse</h3>
+        <p><i class="fas fa-map-marker-alt"></i> Lomé – Togo</p>
+        <p><i class="fas fa-phone"></i> +228 93 79 01 01</p>
+        <p><i class="fas fa-envelope"></i> contact@lightradiotogo.com</p>
+        <p><i class="fas fa-clock"></i> 24h/24, 7j/7</p>
+      </div>
+
+      <div>
+        <h3>Suivez-nous</h3>
+        <p>
+          <a href="#" style="color: white; margin-right: 15px; text-decoration: none;"><i class="fab fa-facebook"></i> Facebook</a><br>
+          <a href="#" style="color: white; margin-right: 15px; text-decoration: none;"><i class="fab fa-youtube"></i> YouTube</a><br>
+          <a href="#" style="color: white; margin-right: 15px; text-decoration: none;"><i class="fab fa-instagram"></i> Instagram</a><br>
+          <a href="#" style="color: white; text-decoration: none;"><i class="fab fa-tiktok"></i> TikTok</a>
+        </p>
+      </div>
+    </div>
+
+    <div class="copy">
+      © 2025 Light Radio 93.9 FM – Tous droits réservés | Une radio au service de Dieu et de la communauté
+    </div>
+  </div>
+</footer>
+
+<!-- WHATSAPP -->
+<a href="https://wa.me/22893790101" class="whatsapp" target="_blank">
+  <i class="fab fa-whatsapp"></i>
+</a>
+
+<!-- Scripts -->
+<script>
+  function filterEvents(category) {
+    // Mettre à jour les boutons actifs
+    document.querySelectorAll('.event-filter-btn').forEach(btn => {
+      btn.classList.remove('active');
+    });
+    event.target.classList.add('active');
+    
+    // Filtrer les cartes d'événements
+    const cards = document.querySelectorAll('.event-card');
+    
+    cards.forEach(card => {
+      if (category === 'all' || card.dataset.category === category) {
+        card.style.display = 'block';
+        // Animation d'apparition
+        card.style.animation = 'none';
+        setTimeout(() => {
+          card.style.animation = 'fadeInUp 0.5s ease forwards';
+        }, 10);
+      } else {
+        card.style.display = 'none';
+      }
+    });
+  }
+  
+  // Compte à rebours dynamique
+  document.addEventListener('DOMContentLoaded', function() {
+    const eventDate = new Date('2026-03-15');
+    const today = new Date();
+    const timeDiff = eventDate - today;
+    const daysDiff = Math.ceil(timeDiff / (1000 * 60 * 60 * 24));
+    
+    const countdownElement = document.getElementById('countdownDays');
+    if (countdownElement) {
+      countdownElement.textContent = daysDiff > 0 ? daysDiff : '0';
+    }
+    
+    // Gestion du formulaire
+    const registrationForm = document.querySelector('.registration-form');
+    if (registrationForm) {
+      registrationForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        // Récupérer les valeurs du formulaire
+        const nom = document.getElementById('nom').value;
+        const email = document.getElementById('email').value;
+        const event = document.getElementById('event').value;
+        
+        if (nom && email && event) {
+          alert(`Merci ${nom} ! Votre inscription pour l'événement a été enregistrée. Nous vous enverrons un email de confirmation à ${email}.`);
+          registrationForm.reset();
+        } else {
+          alert('Veuillez remplir tous les champs obligatoires (*)');
+        }
+      });
+    }
+  });
+</script>
+
+<script src="js/player.js"></script>
+
+</body>
+</html>

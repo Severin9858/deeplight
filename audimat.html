@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Audimat | Light Radio 93.9 FM</title>
+  <meta name="description" content="Audimat de Light Radio 93.9 FM - Audience nationale et internationale, statistiques d'écoute">
+  
+  <!-- CSS principal -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  
+  <!-- CSS spécifique Audimat -->
+  <style>
+    /* Styles spécifiques pour l'audimat */
+    .audimat-hero {
+      background: linear-gradient(rgba(27, 20, 100, 0.85), rgba(138, 43, 226, 0.85)),
+                  url('https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+      background-size: cover;
+      background-position: center;
+      color: white;
+      text-align: center;
+      padding: 100px 20px;
+      margin-top: 0;
+      border-radius: 0 0 40px 40px;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .audimat-hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: radial-gradient(circle at center, transparent 20%, rgba(0,0,0,0.3) 100%);
+    }
+    
+    .audimat-hero h2 {
+      font-size: 3.5rem;
+      margin-bottom: 20px;
+      text-shadow: 3px 3px 6px rgba(0,0,0,0.3);
+      position: relative;
+      animation: fadeInUp 1s ease;
+    }
+    
+    .audimat-hero p {
+      font-size: 1.5rem;
+      max-width: 800px;
+      margin: 0 auto;
+      position: relative;
+      animation: fadeInUp 1s ease 0.2s forwards;
+      opacity: 0;
+    }
+    
+    /* Section analyse */
+    .audimat-analysis {
+      background: white;
+      border-radius: 25px;
+      padding: 40px;
+      max-width: 1200px;
+      margin: 60px auto;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .audimat-analysis::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: linear-gradient(to right, var(--accent-orange), var(--purple));
+    }
+    
+    .audimat-analysis h3 {
+      color: var(--primary-blue);
+      font-size: 2rem;
+      text-align: center;
+      margin-bottom: 30px;
+    }
+    
+    .audimat-analysis p {
+      font-size: 1.2rem;
+      line-height: 1.8;
+      color: var(--gray-medium);
+      text-align: center;
+      max-width: 900px;
+      margin: 0 auto 40px;
+    }
+    
+    /* Cartes audimat */
+    .audimat-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 30px;
+      max-width: 1200px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+    
+    .audimat-card {
+      background: white;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      transition: all 0.3s ease;
+      position: relative;
+    }
+    
+    .audimat-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+    }
+    
+    .audimat-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: linear-gradient(to right, var(--accent-orange), var(--purple));
+    }
+    
+    .audimat-image {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    
+    .audimat-card:hover .audimat-image {
+      transform: scale(1.05);
+    }
+    
+    .audimat-content {
+      padding: 25px;
+      text-align: center;
+    }
+    
+    .audimat-category {
+      position: absolute;
+      top: 15px;
+      left: 15px;
+      background: var(--primary-blue);
+      color: white;
+      padding: 6px 12px;
+      border-radius: 15px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      z-index: 1;
+    }
+    
+    .audimat-title {
+      color: var(--primary-blue);
+      font-size: 1.5rem;
+      margin-bottom: 15px;
+      font-weight: bold;
+    }
+    
+    .audimat-desc {
+      color: var(--gray-medium);
+      font-size: 1rem;
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+    
+    .audimat-stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 15px;
+      margin-top: 20px;
+      padding-top: 20px;
+      border-top: 1px solid var(--gray-light);
+    }
+    
+    .stat-item {
+      text-align: center;
+      padding: 10px;
+      background: var(--light-bg);
+      border-radius: 10px;
+    }
+    
+    .stat-number {
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: var(--accent-orange);
+      margin-bottom: 5px;
+    }
+    
+    .stat-label {
+      font-size: 0.9rem;
+      color: var(--gray-medium);
+    }
+    
+    /* Statistiques principales */
+    .key-stats {
+      background: linear-gradient(135deg, var(--primary-blue) 0%, var(--secondary-blue) 100%);
+      border-radius: 25px;
+      padding: 40px;
+      color: white;
+      max-width: 1200px;
+      margin: 60px auto;
+      box-shadow: 0 15px 40px rgba(27, 20, 100, 0.2);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .key-stats::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: linear-gradient(to right, var(--accent-orange), var(--purple));
+    }
+    
+    .key-stats h3 {
+      color: var(--accent-orange);
+      font-size: 2rem;
+      text-align: center;
+      margin-bottom: 40px;
+    }
+    
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 25px;
+    }
+    
+    .key-stat-card {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 15px;
+      padding: 25px;
+      text-align: center;
+      transition: all 0.3s ease;
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    
+    .key-stat-card:hover {
+      transform: translateY(-5px);
+      background: rgba(255, 255, 255, 0.15);
+    }
+    
+    .key-stat-card i {
+      font-size: 2.5rem;
+      color: var(--accent-orange);
+      margin-bottom: 15px;
+      display: block;
+    }
+    
+    .key-stat-number {
+      font-size: 2.5rem;
+      font-weight: bold;
+      color: white;
+      margin-bottom: 10px;
+    }
+    
+    .key-stat-label {
+      font-size: 1rem;
+      color: rgba(255, 255, 255, 0.9);
+    }
+    
+    /* Graphiques section */
+    .charts-section {
+      max-width: 1200px;
+      margin: 60px auto;
+      padding: 0 20px;
+    }
+    
+    .charts-header {
+      background: linear-gradient(135deg, var(--primary-blue) 0%, var(--secondary-blue) 100%);
+      color: white;
+      padding: 25px;
+      border-radius: 25px 25px 0 0;
+      text-align: center;
+      margin-bottom: 0;
+    }
+    
+    .charts-header h3 {
+      color: var(--accent-orange);
+      font-size: 2rem;
+    }
+    
+    .charts-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 30px;
+      background: white;
+      padding: 30px;
+      border-radius: 0 0 25px 25px;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+    }
+    
+    .chart-card {
+      background: var(--light-bg);
+      border-radius: 15px;
+      padding: 25px;
+      text-align: center;
+    }
+    
+    .chart-title {
+      color: var(--primary-blue);
+      font-size: 1.3rem;
+      margin-bottom: 20px;
+      font-weight: 600;
+    }
+    
+    .chart-visual {
+      height: 200px;
+      background: white;
+      border-radius: 10px;
+      margin-bottom: 20px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-around;
+      padding: 20px;
+    }
+    
+    .chart-bar {
+      width: 30px;
+      background: linear-gradient(to top, var(--accent-orange), var(--light-orange));
+      border-radius: 5px 5px 0 0;
+      position: relative;
+      transition: height 0.5s ease;
+    }
+    
+    .chart-bar-label {
+      position: absolute;
+      bottom: -25px;
+      left: 0;
+      right: 0;
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--gray-medium);
+      font-weight: 600;
+    }
+    
+    /* Section croissance */
+    .growth-section {
+      background: white;
+      border-radius: 25px;
+      padding: 40px;
+      max-width: 1200px;
+      margin: 60px auto;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .growth-section::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: linear-gradient(to right, var(--accent-orange), var(--purple));
+    }
+    
+    .growth-section h3 {
+      color: var(--primary-blue);
+      font-size: 2rem;
+      text-align: center;
+      margin-bottom: 30px;
+    }
+    
+    .growth-timeline {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    
+    .timeline-item {
+      display: flex;
+      margin-bottom: 40px;
+      position: relative;
+    }
+    
+    .timeline-year {
+      flex: 0 0 100px;
+      background: var(--primary-blue);
+      color: white;
+      padding: 10px;
+      border-radius: 10px;
+      text-align: center;
+      font-weight: bold;
+      font-size: 1.2rem;
+      margin-right: 30px;
+      position: relative;
+    }
+    
+    .timeline-year::after {
+      content: '';
+      position: absolute;
+      right: -20px;
+      top: 50%;
+      transform: translateY(-50%);
+      border-left: 20px solid var(--primary-blue);
+      border-top: 15px solid transparent;
+      border-bottom: 15px solid transparent;
+    }
+    
+    .timeline-content {
+      flex: 1;
+      background: var(--light-bg);
+      padding: 20px;
+      border-radius: 10px;
+    }
+    
+    .timeline-content h4 {
+      color: var(--primary-blue);
+      font-size: 1.3rem;
+      margin-bottom: 10px;
+    }
+    
+    .timeline-content p {
+      color: var(--gray-medium);
+      line-height: 1.6;
+    }
+    
+    /* Responsive */
+    @media (max-width: 768px) {
+      .audimat-hero h2 {
+        font-size: 2.5rem;
+      }
+      
+      .audimat-hero p {
+        font-size: 1.2rem;
+      }
+      
+      .audimat-cards {
+        grid-template-columns: 1fr;
+        padding: 0 15px;
+      }
+      
+      .audimat-analysis {
+        padding: 30px 20px;
+        margin: 40px 15px;
+      }
+      
+      .key-stats {
+        padding: 30px 20px;
+        margin: 40px 15px;
+      }
+      
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      
+      .charts-container {
+        grid-template-columns: 1fr;
+        padding: 20px;
+      }
+      
+      .growth-section {
+        padding: 30px 20px;
+        margin: 40px 15px;
+      }
+      
+      .timeline-item {
+        flex-direction: column;
+      }
+      
+      .timeline-year {
+        margin-right: 0;
+        margin-bottom: 15px;
+        width: 100px;
+        align-self: flex-start;
+      }
+      
+      .timeline-year::after {
+        display: none;
+      }
+    }
+    
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- BADGE LIVE -->
+<div class="live-badge">
+  <i class="fas fa-broadcast-tower"></i> EN DIRECT
+</div>
+
+<!-- HEADER -->
+<header>
+  <div class="container">
+    <div class="branding">
+      <img src="images/logoradio.jpg" alt="Light Radio 93.9 FM">
+      <h1>Light Radio <span>93.9 FM</span></h1>
+    </div>
+
+    <nav>
+      <ul>
+        <li><a href="index.html">HOME</a></li>
+        <li><a href="programmes.html">PROGRAMMES</a></li>
+        <li><a href="equipe.html">NOTRE ÉQUIPE</a></li>
+        <li><a href="replay.html">REPLAY</a></li>
+        <li><a href="evenements.html">ÉVÉNEMENTS</a></li>
+        <li><a href="bible.html">BIBLE CHEZ VOUS</a></li>
+        <li><a href="catalogue.html">CATALOGUE</a></li>
+        <li><a href="audimat.html" class="active">AUDIMAT</a></li>
+        <li><a href="societe.html">SOCIÉTÉ</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="audimat-hero">
+  <div class="container">
+    <h2>Audimat Light Radio</h2>
+    <p>L'audience de Light Radio 93.9 FM au Togo et dans le monde</p>
+  </div>
+</section>
+
+<!-- ANALYSE -->
+<section class="audimat-analysis">
+  <div class="container">
+    <h3><i class="fas fa-chart-line"></i> Notre Impact</h3>
+    <p>
+      Depuis sa création, Light Radio 93.9 FM a connu une croissance exceptionnelle 
+      et a su toucher des milliers de cœurs à travers le Togo et la diaspora. 
+      Notre mission d'édification spirituelle et de diffusion de l'espérance 
+      trouve un écho grandissant chaque jour.
+    </p>
+  </div>
+</section>
+
+<!-- STATISTIQUES CLÉS -->
+<section class="key-stats">
+  <div class="container">
+    <h3><i class="fas fa-chart-pie"></i> Statistiques Clés 2025</h3>
+    <div class="stats-grid">
+      <div class="key-stat-card">
+        <i class="fas fa-users"></i>
+        <div class="key-stat-number">+50K</div>
+        <div class="key-stat-label">Auditeurs mensuels</div>
+      </div>
+      <div class="key-stat-card">
+        <i class="fas fa-globe-africa"></i>
+        <div class="key-stat-number">15+</div>
+        <div class="key-stat-label">Pays d'écoute</div>
+      </div>
+      <div class="key-stat-card">
+        <i class="fas fa-broadcast-tower"></i>
+        <div class="key-stat-number">24/7</div>
+        <div class="key-stat-label">Diffusion continue</div>
+      </div>
+      <div class="key-stat-card">
+        <i class="fas fa-heart"></i>
+        <div class="key-stat-number">93.9</div>
+        <div class="key-stat-label">FM Lomé</div>
+      </div>
+      <div class="key-stat-card">
+        <i class="fas fa-microphone-alt"></i>
+        <div class="key-stat-number">50+</div>
+        <div class="key-stat-label">Émissions mensuelles</div>
+      </div>
+      <div class="key-stat-card">
+        <i class="fas fa-comments"></i>
+        <div class="key-stat-number">85%</div>
+        <div class="key-stat-label">Satisfaction auditeurs</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CARTES AUDIMAT -->
+<div class="audimat-cards">
+  
+  <!-- CARTE 1 -->
+  <div class="audimat-card">
+    <div class="audimat-category">National</div>
+    <img src="images/national.jpg" alt="Audimat National" class="audimat-image">
+    <div class="audimat-content">
+      <h3 class="audimat-title">Audience Nationale</h3>
+      <p class="audimat-desc">
+        Light Radio 93.9 FM couvre l'ensemble du territoire togolais avec 
+        une audience particulièrement forte dans la région maritime et à Lomé.
+      </p>
+      <div class="audimat-stats">
+        <div class="stat-item">
+          <div class="stat-number">90%</div>
+          <div class="stat-label">Couverture nationale</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">35K</div>
+          <div class="stat-label">Auditeurs quotidiens</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">#1</div>
+          <div class="stat-label">Radio chrétienne</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">+15%</div>
+          <div class="stat-label">Croissance annuelle</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- CARTE 2 -->
+  <div class="audimat-card">
+    <div class="audimat-category">International</div>
+    <img src="images/diaspora.jpg" alt="Audience Diaspora" class="audimat-image">
+    <div class="audimat-content">
+      <h3 class="audimat-title">Audience Internationale</h3>
+      <p class="audimat-desc">
+        Grâce à notre streaming en ligne, nous touchons la diaspora togolaise 
+        et des auditeurs dans plus de 15 pays à travers le monde.
+      </p>
+      <div class="audimat-stats">
+        <div class="stat-item">
+          <div class="stat-number">15K</div>
+          <div class="stat-label">Auditeurs diaspora</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">24h</div>
+          <div class="stat-label">Disponibilité mondiale</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">3</div>
+          <div class="stat-label">Langues principales</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">+25%</div>
+          <div class="stat-label">Croissance streaming</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+</div>
+
+<!-- GRAPHIQUES -->
+<section class="charts-section">
+  <div class="charts-header">
+    <h3><i class="fas fa-chart-bar"></i> Analyse de l'Audience</h3>
+    <p>Répartition et tendances de notre audience</p>
+  </div>
+  <div class="charts-container">
+    <div class="chart-card">
+      <h4 class="chart-title">Répartition par Âge</h4>
+      <div class="chart-visual">
+        <div class="chart-bar" style="height: 70%;">
+          <div class="chart-bar-label">18-25</div>
+        </div>
+        <div class="chart-bar" style="height: 85%;">
+          <div class="chart-bar-label">26-35</div>
+        </div>
+        <div class="chart-bar" style="height: 65%;">
+          <div class="chart-bar-label">36-50</div>
+        </div>
+        <div class="chart-bar" style="height: 45%;">
+          <div class="chart-bar-label">50+</div>
+        </div>
+      </div>
+      <p style="color: var(--gray-medium); font-size: 0.9rem;">
+        Notre audience principale est constituée de jeunes et d'adultes actifs (26-35 ans)
+      </p>
+    </div>
+    
+    <div class="chart-card">
+      <h4 class="chart-title">Plages d'Écoute</h4>
+      <div class="chart-visual">
+        <div class="chart-bar" style="height: 90%;">
+          <div class="chart-bar-label">Matin</div>
+        </div>
+        <div class="chart-bar" style="height: 65%;">
+          <div class="chart-bar-label">Midi</div>
+        </div>
+        <div class="chart-bar" style="height: 75%;">
+          <div class="chart-bar-label">Soir</div>
+        </div>
+        <div class="chart-bar" style="height: 40%;">
+          <div class="chart-bar-label">Nuit</div>
+        </div>
+      </div>
+      <p style="color: var(--gray-medium); font-size: 0.9rem;">
+        Les moments d'écoute les plus forts sont le matin et en soirée
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- CROISSANCE -->
+<section class="growth-section">
+  <div class="container">
+    <h3><i class="fas fa-seedling"></i> Évolution de l'Audience</h3>
+    <div class="growth-timeline">
+      <div class="timeline-item">
+        <div class="timeline-year">2021</div>
+        <div class="timeline-content">
+          <h4>Lancement officiel</h4>
+          <p>Début des émissions avec une audience initiale de 5,000 auditeurs mensuels. Installation du studio principal à Lomé.</p>
+        </div>
+      </div>
+      
+      <div class="timeline-item">
+        <div class="timeline-year">2022</div>
+        <div class="timeline-content">
+          <h4>Expansion régionale</h4>
+          <p>Couverture étendue à toutes les régions du Togo. Audience multipliée par 3 grâce à des programmes adaptés.</p>
+        </div>
+      </div>
+      
+      <div class="timeline-item">
+        <div class="timeline-year">2023</div>
+        <div class="timeline-content">
+          <h4>Lancement du streaming</h4>
+          <p>Mise en place du streaming en ligne. Premiers auditeurs internationaux et début de la présence digitale.</p>
+        </div>
+      </div>
+      
+      <div class="timeline-item">
+        <div class="timeline-year">2024</div>
+        <div class="timeline-content">
+          <h4>Consolidation</h4>
+          <p>Audience mensuelle dépasse les 35,000 auditeurs. Développement d'une communauté active sur les réseaux sociaux.</p>
+        </div>
+      </div>
+      
+      <div class="timeline-item">
+        <div class="timeline-year">2025</div>
+        <div class="timeline-content">
+          <h4>Leadership confirmé</h4>
+          <p>50,000+ auditeurs mensuels. Light Radio devient la référence des radios chrétiennes au Togo avec une présence dans 15+ pays.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h3>Light Radio 93.9 FM</h3>
+        <p>Radio chrétienne d'édification, d'espérance et de transformation.</p>
+        <div style="margin-top: 15px;">
+          <i class="fas fa-pray"></i> Une radio qui prie avec vous
+        </div>
+      </div>
+
+      <div>
+        <h3>Contact & Adresse</h3>
+        <p><i class="fas fa-map-marker-alt"></i> Lomé – Togo</p>
+        <p><i class="fas fa-phone"></i> +228 93 79 01 01</p>
+        <p><i class="fas fa-envelope"></i> contact@lightradiotogo.com</p>
+        <p><i class="fas fa-clock"></i> 24h/24, 7j/7</p>
+      </div>
+
+      <div>
+        <h3>Suivez-nous</h3>
+        <p>
+          <a href="#" style="color: white; margin-right: 15px; text-decoration: none;"><i class="fab fa-facebook"></i> Facebook</a><br>
+          <a href="#" style="color: white; margin-right: 15px; text-decoration: none;"><i class="fab fa-youtube"></i> YouTube</a><br>
+          <a href="#" style="color: white; margin-right: 15px; text-decoration: none;"><i class="fab fa-instagram"></i> Instagram</a><br>
+          <a href="#" style="color: white; text-decoration: none;"><i class="fab fa-tiktok"></i> TikTok</a>
+        </p>
+      </div>
+    </div>
+
+    <div class="copy">
+      © 2025 Light Radio 93.9 FM – Tous droits réservés | Une radio au service de Dieu et de la communauté
+    </div>
+  </div>
+</footer>
+
+<!-- WHATSAPP -->
+<a href="https://wa.me/22893790101" class="whatsapp" target="_blank">
+  <i class="fab fa-whatsapp"></i>
+</a>
+
+<!-- Scripts Audimat -->
+<script>
+  // Animation des graphiques
+  document.addEventListener('DOMContentLoaded', function() {
+    // Animer les barres des graphiques
+    const chartBars = document.querySelectorAll('.chart-bar');
+    
+    chartBars.forEach(bar => {
+      const originalHeight = bar.style.height;
+      bar.style.height = '0%';
+      
+      setTimeout(() => {
+        bar.style.height = originalHeight;
+      }, 300);
+    });
+    
+    // Animation des cartes statistiques
+    const statCards = document.querySelectorAll('.key-stat-card');
+    statCards.forEach((card, index) => {
+      card.style.opacity = '0';
+      card.style.transform = 'translateY(20px)';
+      
+      setTimeout(() => {
+        card.style.transition = 'all 0.5s ease';
+        card.style.opacity = '1';
+        card.style.transform = 'translateY(0)';
+      }, 100 * index);
+    });
+  });
+  
+  // Mettre à jour les statistiques dynamiquement (exemple)
+  function updateStats() {
+    const stats = {
+      listeners: 50000,
+      countries: 15,
+      programs: 50,
+      satisfaction: 85
+    };
+    
+    // Cette fonction pourrait être utilisée pour mettre à jour les stats en temps réel
+    console.log('Statistiques chargées:', stats);
+  }
+  
+  // Initialiser
+  updateStats();
+</script>
+
+<script src="js/player.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Notre Équipe | Light Radio 93.9 FM</title>
+  <meta name="description" content="Découvrez l'équipe de Light Radio 93.9 FM - Les visages et les talents derrière votre radio chrétienne préférée">
+  
+  <!-- CSS principal -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  
+  <!-- CSS spécifique équipe -->
+  <style>
+    /* Styles spécifiques pour l'équipe */
+    .equipe-hero {
+      background: linear-gradient(rgba(27, 20, 100, 0.85), rgba(138, 43, 226, 0.85)),
+                  url('https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+      background-size: cover;
+      background-position: center;
+      color: white;
+      text-align: center;
+      padding: 100px 20px;
+      margin-top: 0;
+      border-radius: 0 0 40px 40px;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .equipe-hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: radial-gradient(circle at center, transparent 20%, rgba(0,0,0,0.3) 100%);
+    }
+    
+    .equipe-hero h2 {
+      font-size: 3.5rem;
+      margin-bottom: 20px;
+      text-shadow: 3px 3px 6px rgba(0,0,0,0.3);
+      position: relative;
+      animation: fadeInUp 1s ease;
+    }
+    
+    .equipe-hero p {
+      font-size: 1.5rem;
+      max-width: 800px;
+      margin: 0 auto;
+      position: relative;
+      animation: fadeInUp 1s ease 0.2s forwards;
+      opacity: 0;
+    }
+    
+    /* Catégories équipe améliorées */
+    .team-categories {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin: 40px auto;
+      max-width: 1200px;
+      padding: 0 20px;
+    }
+    
+    .category-btn {
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--primary-blue);
+      border: 2px solid var(--primary-blue);
+      padding: 12px 25px;
+      border-radius: 30px;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+    
+    .category-btn:hover,
+    .category-btn.active {
+      background: var(--primary-blue);
+      color: white;
+      transform: translateY(-3px);
+      box-shadow: 0 10px 20px rgba(27, 20, 100, 0.2);
+    }
+    
+    /* Grille des membres améliorée */
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+      gap: 30px;
+      max-width: 1200px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+    
+    /* Carte équipe améliorée */
+    .team-card {
+      background: white;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      transition: all 0.3s ease;
+      position: relative;
+    }
+    
+    .team-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+    }
+    
+    .team-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: linear-gradient(to right, var(--accent-orange), var(--purple));
+    }
+    
+    .team-photo {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    
+    .team-card:hover .team-photo {
+      transform: scale(1.05);
+    }
+    
+    .team-info {
+      padding: 25px;
+      text-align: center;
+    }
+    
+    .team-name {
+      color: var(--primary-blue);
+      font-size: 1.5rem;
+      margin-bottom: 8px;
+      font-weight: bold;
+    }
+    
+    .team-post {
+      color: var(--accent-orange);
+      font-size: 1.1rem;
+      margin-bottom: 15px;
+      font-weight: 600;
+    }
+    
+    .team-contact {
+      background: var(--light-bg);
+      padding: 15px;
+      margin-top: 15px;
+      border-radius: 10px;
+      text-align: left;
+    }
+    
+    .contact-item {
+      display: flex;
+      align-items: center;
+      margin-bottom: 12px;
+      font-size: 0.95rem;
+      color: var(--gray-medium);
+    }
+    
+    .contact-item i {
+      width: 20px;
+      color: var(--primary-blue);
+      margin-right: 10px;
+      text-align: center;
+    }
+    
+    .contact-item a {
+      color: var(--gray-medium);
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+    
+    .contact-item a:hover {
+      color: var(--accent-orange);
+    }
+    
+    .team-bio {
+      color: var(--gray-medium);
+      font-size: 0.95rem;
+      line-height: 1.6;
+      margin-top: 15px;
+      text-align: left;
+    }
+    
+    /* Badge de catégorie */
+    .team-category-badge {
+      position: absolute;
+      top: 15px;
+      left: 15px;
+      background: var(--primary-blue);
+      color: white;
+      padding: 6px 12px;
+      border-radius: 15px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      z-index: 1;
+    }
+    
+    /* Section introduction */
+    .equipe-intro {
+      background: linear-gradient(135deg, var(--primary-blue) 0%, var(--secondary-blue) 100%);
+      border-radius: 25px;
+      padding: 40px;
+      color: white;
+      max-width: 1200px;
+      margin: 40px auto;
+      box-shadow: 0 15px 40px rgba(27, 20, 100, 0.2);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .equipe-intro::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: linear-gradient(to right, var(--accent-orange), var(--purple));
+    }
+    
+    .equipe-intro h3 {
+      color: var(--accent-orange);
+      font-size: 2rem;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+    
+    .equipe-intro p {
+      font-size: 1.2rem;
+      line-height: 1.8;
+      max-width: 900px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    
+    /* Statistiques équipe */
+    .team-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      max-width: 1200px;
+      margin: 60px auto;
+      padding: 0 20px;
+    }
+    
+    .team-stat-card {
+      background: white;
+      padding: 30px;
+      border-radius: 20px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+      transition: transform 0.3s ease;
+    }
+    
+    .team-stat-card:hover {
+      transform: translateY(-5px);
+    }
+    
+    .team-stat-card i {
+      font-size: 40px;
+      color: var(--accent-orange);
+      margin-bottom: 15px;
+    }
+    
+    .team-stat-card .number {
+      font-size: 2.5rem;
+      font-weight: bold;
+      color: var(--primary-blue);
+      margin-bottom: 10px;
+    }
+    
+    .team-stat-card .label {
+      color: var(--gray-medium);
+      font-size: 1rem;
+    }
+    
+    /* Responsive */
+    @media (max-width: 768px) {
+      .equipe-hero h2 {
+        font-size: 2.5rem;
+      }
+      
+      .equipe-hero p {
+        font-size: 1.2rem;
+      }
+      
+      .team-grid {
+        grid-template-columns: 1fr;
+        padding: 0 15px;
+      }
+      
+      .team-categories {
+        gap: 10px;
+        padding: 0 15px;
+      }
+      
+      .category-btn {
+        padding: 10px 20px;
+        font-size: 14px;
+      }
+      
+      .equipe-intro {
+        padding: 30px 20px;
+        margin: 30px 15px;
+      }
+      
+      .team-stats {
+        grid-template-columns: 1fr;
+      }
+    }
+    
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- BADGE LIVE -->
+<div class="live-badge">
+  <i class="fas fa-broadcast-tower"></i> EN DIRECT
+</div>
+
+<!-- HEADER -->
+<header>
+  <div class="container">
+    <div class="branding">
+      <img src="images/logoradio.jpg" alt="Light Radio 93.9 FM">
+      <h1>Light Radio <span>93.9 FM</span></h1>
+    </div>
+
+    <nav>
+      <ul>
+        <li><a href="index.html">HOME</a></li>
+        <li><a href="programmes.html">PROGRAMMES</a></li>
+        <li><a href="equipe.html" class="active">NOTRE ÉQUIPE</a></li>
+        <li><a href="replay.html">REPLAY</a></li>
+        <li><a href="evenements.html">ÉVÉNEMENTS</a></li>
+        <li><a href="bible.html">BIBLE CHEZ VOUS</a></li>
+        <li><a href="catalogue.html">CATALOGUE</a></li>
+        <li><a href="audimat.html">AUDIMAT</a></li>
+        <li><a href="societe.html">SOCIÉTÉ</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="equipe-hero">
+  <div class="container">
+    <h2>Notre Équipe</h2>
+    <p>Les visages et les talents qui font vivre Light Radio 93.9 FM</p>
+  </div>
+</section>
+
+<!-- STATISTIQUES ÉQUIPE -->
+<section class="team-stats">
+  <div class="team-stat-card">
+    <i class="fas fa-users"></i>
+    <div class="number">15+</div>
+    <div class="label">Membres d'équipe</div>
+  </div>
+  <div class="team-stat-card">
+    <i class="fas fa-microphone-alt"></i>
+    <div class="number">8</div>
+    <div class="label">Animateurs</div>
+  </div>
+  <div class="team-stat-card">
+    <i class="fas fa-cogs"></i>
+    <div class="number">5</div>
+    <div class="label">Services techniques</div>
+  </div>
+  <div class="team-stat-card">
+    <i class="fas fa-award"></i>
+    <div class="number">150+</div>
+    <div class="label">Années d'expérience cumulée</div>
+  </div>
+</section>
+
+<!-- INTRODUCTION ÉQUIPE -->
+<section class="equipe-intro">
+  <div class="container">
+    <h3>Une Équipe Passionnée</h3>
+    <p>
+      Derrière chaque émission, chaque note de musique et chaque parole inspirante, 
+      se cache une équipe dévouée et passionnée. Des professionnels engagés qui 
+      mettent leur talent au service de l'évangélisation et de l'édification spirituelle. 
+      Découvrez les visages qui font de Light Radio une référence en matière de 
+      radiodiffusion chrétienne au Togo.
+    </p>
+  </div>
+</section>
+
+<!-- FILTRES -->
+<div class="team-categories">
+  <button class="category-btn active" onclick="filterTeam('all')">Toute l'équipe</button>
+  <button class="category-btn" onclick="filterTeam('direction')">Direction</button>
+  <button class="category-btn" onclick="filterTeam('animateurs')">Animateurs</button>
+  <button class="category-btn" onclick="filterTeam('technique')">Technique</button>
+  <button class="category-btn" onclick="filterTeam('admin')">Administration</button>
+</div>
+
+<!-- GRILLE DES MEMBRES -->
+<div class="team-grid" id="teamContainer">
+  
+  <!-- Membre 1: Directeur -->
+  <div class="team-card" data-category="direction">
+    <div class="team-category-badge">Direction</div>
+    <img src="images/equipe/directeur.jpg" alt="Directeur" class="team-photo">
+    <div class="team-info">
+      <h3 class="team-name">Samuel ADJAFI</h3>
+      <div class="team-post">Directeur Général & Fondateur</div>
+      <div class="team-contact">
+        <div class="contact-item">
+          <i class="fas fa-envelope"></i>
+          <a href="mailto:directeur@lightradiotogo.com">directeur@lightradiotogo.com</a>
+        </div>
+        <div class="contact-item">
+          <i class="fas fa-phone"></i>
+          <a href="tel:+22890000001">+228 90 00 00 01</a>
+        </div>
+        <div class="contact-item">
+          <i class="fas fa-microphone"></i>
+          Émission: "Parole du Jour"
+        </div>
+      </div>
+      <p class="team-bio">
+        Fondateur de Light Radio avec plus de 15 ans d'expérience dans la radiodiffusion chrétienne.
+        Passionné par l'évangélisation par les médias et le développement communautaire.
+        Visionnaire engagé dans la transformation sociale par la parole de Dieu.
+      </p>
+    </div>
+  </div>
+
+  <!-- Membre 2: Responsable Programmation -->
+  <div class="team-card" data-category="direction">
+    <div class="team-category-badge">Direction</div>
+    <img src="images/equipe/programmation.jpg" alt="Responsable Programmation" class="team-photo">
+    <div class="team-info">
+      <h3 class="team-name">Mireille LAWSON</h3>
+      <div class="team-post">Responsable Programmation</div>
+      <div class="team-contact">
+        <div class="contact-item">
+          <i class="fas fa-envelope"></i>
+          <a href="mailto:programmation@lightradiotogo.com">programmation@lightradiotogo.com</a>
+        </div>
+        <div class="contact-item">
+          <i class="fas fa-phone"></i>
+          <a href="tel:+22890000002">+228 90 00 00 02</a>
+        </div>
+        <div class="contact-item">
+          <i class="fas fa-microphone"></i>
+          Émission: "Famille et Société"
+        </div>
+      </div>
+      <p class="team-bio">
+        10 ans d'expérience dans la production radiophonique. Spécialiste en programmation musicale 
+        et conception d'émissions éducatives. Diplômée en Communication et Médias.
+        Son expertise assure la qualité et la diversité de nos programmes.
+      </p>
+    </div>
+  </div>
+
+  <!-- Membre 3: Animateur Principal -->
+  <div class="team-card" data-category="animateurs">
+    <div class="team-category-badge">Animation</div>
+    <img src="images/equipe/animateur1.jpg" alt="Animateur" class="team-photo">
+    <div class="team-info">
+      <h3 class="team-name">David KOFFI</h3>
+      <div class="team-post">Animateur Principal</div>
+      <div class="team-contact">
+        <div class="contact-item">
+          <i class="fas fa-envelope"></i>
+          <a href="mailto:david.koffi@lightradiotogo.com">david.koffi@lightradiotogo.com</a>
+        </div>
+        <div class="contact-item">
+          <i class="fas fa-phone"></i>
+          <a href="tel:+22890000003">+228 90 00 00 03</a>
+        </div>
+        <div class="contact-item">
+          <i class="fas fa-microphone"></i>
+          Émission: "VIP L'Invite"
+        </div>
+      </div>
+      <p class="team-bio">
+        Voix emblématique de Light Radio. Animateur du matin avec une approche dynamique 
+        et inspirante. 8 ans d'expérience en animation radiophonique.
+        Connu pour son charisme et sa capacité à connecter avec l'auditoire.
+      </p>
+    </div>
+  </div>
+
+  <!-- Membre 4: Technicien Son -->
+  <div class="team-card" data-category="technique">
+    <div class="team-category-badge">Technique</div>
+    <img src="images/equipe/technicien.jpg" alt="Technicien" class="team-photo">
+    <div class="team-info">
+      <h3 class="team-name">Kodjo MENSAH</h3>
+      <div class="team-post">Technicien Son Principal</div>
+      <div class="team-contact">
+        <div class="contact-item">
+          <i class="fas fa-envelope"></i>
+          <a href="mailto:technique@lightradiotogo.com">technique@lightradiotogo.com</a>
+        </div>
+        <div class="contact-item">
+          <i class="fas fa-phone"></i>
+          <a href="tel:+22890000004">+228 90 00 00 04</a>
+        </div>
+        <div class="contact-item">
+          <i class="fas fa-sliders-h"></i>
+          Spécialité: Mixage et Mastering
+        </div>
+      </div>
+      <p class="team-bio">
+        Ingénieur du son diplômé avec 12 ans d'expérience. Responsable de la qualité 
+        audio et de la maintenance des équipements techniques.
+        Perfectionniste qui assure une qualité sonore exceptionnelle pour nos auditeurs.
+      </p>
+    </div>
+  </div>
+
+  <!-- Membre 5: Animatrice -->
+  <div class="team-card" data-category="animateurs">
+    <div class="team-category-badge">Animation</div>
+    <img src="images/equipe/animatrice.jpg" alt="Animatrice" class="team-photo">
+    <div class="team-info">
+      <h3 class="team-name">Sarah AGBODJAN</h3>
+      <div class="team-post">Animatrice & Chroniqueuse</div>
+      <div class="team-contact">
+        <div class="contact-item">
+          <i class="fas fa-envelope"></i>
+          <a href="mailto:sarah@lightradiotogo.com">sarah@lightradiotogo.com</a>
+        </div>
+        <div class="contact-item">
+          <i class="fas fa-phone"></i>
+          <a href="tel:+22890000005">+228 90 00 00 05</a>
+        </div>
+        <div class="contact-item">
+          <i class="fas fa-microphone"></i>
+          Émission: "Femme d'Exception"
+        </div>
+      </div>
+      <p class="team-bio">
+        Spécialiste des émissions féminines et familiales. Approche chaleureuse 
+        et conseils pratiques basés sur les valeurs chrétiennes.
+        Psychologue de formation, elle apporte une dimension humaine à ses émissions.
+      </p>
+    </div>
+  </div>
+
+  <!-- Membre 6: Responsable Admin -->
+  <div class="team-card" data-category="admin">
+    <div class="team-category-badge">Administration</div>
+    <img src="images/equipe/admin.jpg" alt="Administratrice" class="team-photo">
+    <div class="team-info">
+      <h3 class="team-name">Grace AMEGAN</h3>
+      <div class="team-post">Responsable Administrative</div>
+      <div class="team-contact">
+        <div class="contact-item">
+          <i class="fas fa-envelope"></i>
+          <a href="mailto:admin@lightradiotogo.com">admin@lightradiotogo.com</a>
+        </div>
+        <div class="contact-item">
+          <i class="fas fa-phone"></i>
+          <a href="tel:+22890000006">+228 90 00 00 06</a>
+        </div>
+        <div class="contact-item">
+          <i class="fas fa-building"></i>
+          Gestion & Administration
+        </div>
+      </div>
+      <p class="team-bio">
+        Gère l'administration de la radio depuis 7 ans. Point de contact pour 
+        les partenariats et la coordination des activités.
+        Comptable de formation, elle assure la gestion rigoureuse de nos ressources.
+      </p>
+    </div>
+  </div>
+
+  <!-- Membre 7: Journaliste -->
+  <div class="team-card" data-category="animateurs">
+    <div class="team-category-badge">Animation</div>
+    <img src="images/equipe/journaliste.jpg" alt="Journaliste" class="team-photo">
+    <div class="team-info">
+      <h3 class="team-name">Marc TOUKOURI</h3>
+      <div class="team-post">Journaliste & Reporter</div>
+      <div class="team-contact">
+        <div class="contact-item">
+          <i class="fas fa-envelope"></i>
+          <a href="mailto:presse@lightradiotogo.com">presse@lightradiotogo.com</a>
+        </div>
+        <div class="contact-item">
+          <i class="fas fa-phone"></i>
+          <a href="tel:+22890000007">+228 90 00 00 07</a>
+        </div>
+        <div class="contact-item">
+          <i class="fas fa-microphone"></i>
+          Émission: "Actu Chrétienne"
+        </div>
+      </div>
+      <p class="team-bio">
+        Journaliste spécialisé dans l'actualité chrétienne. Reportages terrain 
+        et interviews exclusives avec des personnalités religieuses.
+        10 ans d'expérience dans le journalisme chrétien en Afrique de l'Ouest.
+      </p>
+    </div>
+  </div>
+
+  <!-- Membre 8: Webmaster -->
+  <div class="team-card" data-category="technique">
+    <div class="team-category-badge">Technique</div>
+    <img src="images/equipe/webmaster.jpg" alt="Webmaster" class="team-photo">
+    <div class="team-info">
+      <h3 class="team-name">Jonathan AKAKPO</h3>
+      <div class="team-post">Webmaster & Digital Manager</div>
+      <div class="team-contact">
+        <div class="contact-item">
+          <i class="fas fa-envelope"></i>
+          <a href="mailto:web@lightradiotogo.com">web@lightradiotogo.com</a>
+        </div>
+        <div class="contact-item">
+          <i class="fas fa-phone"></i>
+          <a href="tel:+22890000008">+228 90 00 00 08</a>
+        </div>
+        <div class="contact-item">
+          <i class="fas fa-globe"></i>
+          Site web & Stratégie digitale
+        </div>
+      </div>
+      <p class="team-bio">
+        Gère la présence numérique de Light Radio. Développement web, 
+        réseaux sociaux et stratégie digitale pour toucher plus d'auditeurs.
+        Diplômé en informatique, il assure notre visibilité en ligne.
+      </p>
+    </div>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h3>Light Radio 93.9 FM</h3>
+        <p>Radio chrétienne d'édification, d'espérance et de transformation.</p>
+        <div style="margin-top: 15px;">
+          <i class="fas fa-pray"></i> Une radio qui prie avec vous
+        </div>
+      </div>
+
+      <div>
+        <h3>Contact & Adresse</h3>
+        <p><i class="fas fa-map-marker-alt"></i> Lomé – Togo</p>
+        <p><i class="fas fa-phone"></i> +228 93 79 01 01</p>
+        <p><i class="fas fa-envelope"></i> contact@lightradiotogo.com</p>
+        <p><i class="fas fa-clock"></i> 24h/24, 7j/7</p>
+      </div>
+
+      <div>
+        <h3>Suivez-nous</h3>
+        <p>
+          <a href="#" style="color: white; margin-right: 15px; text-decoration: none;"><i class="fab fa-facebook"></i> Facebook</a><br>
+          <a href="#" style="color: white; margin-right: 15px; text-decoration: none;"><i class="fab fa-youtube"></i> YouTube</a><br>
+          <a href="#" style="color: white; margin-right: 15px; text-decoration: none;"><i class="fab fa-instagram"></i> Instagram</a><br>
+          <a href="#" style="color: white; text-decoration: none;"><i class="fab fa-tiktok"></i> TikTok</a>
+        </p>
+      </div>
+    </div>
+
+    <div class="copy">
+      © 2025 Light Radio 93.9 FM – Tous droits réservés | Une radio au service de Dieu et de la communauté
+    </div>
+  </div>
+</footer>
+
+<!-- WHATSAPP -->
+<a href="https://wa.me/22893790101" class="whatsapp" target="_blank">
+  <i class="fab fa-whatsapp"></i>
+</a>
+
+<!-- Script pour le filtre -->
+<script>
+  function filterTeam(category) {
+    // Mettre à jour les boutons actifs
+    document.querySelectorAll('.category-btn').forEach(btn => {
+      btn.classList.remove('active');
+    });
+    event.target.classList.add('active');
+    
+    // Filtrer les cartes
+    const cards = document.querySelectorAll('.team-card');
+    
+    cards.forEach(card => {
+      if (category === 'all' || card.dataset.category === category) {
+        card.style.display = 'block';
+        // Animation d'apparition
+        card.style.animation = 'none';
+        setTimeout(() => {
+          card.style.animation = 'fadeInUp 0.5s ease forwards';
+        }, 10);
+      } else {
+        card.style.display = 'none';
+      }
+    });
+  }
+</script>
+
+<script src="js/player.js"></script>
+
+</body>
+</html>

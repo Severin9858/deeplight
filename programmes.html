@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Programmes | Light Radio 93.9 FM</title>
+  <meta name="description" content="Découvrez nos programmes sur Light Radio 93.9 FM - Émissions chrétiennes, musique gospel, enseignements bibliques">
+  
+  <!-- CSS principal -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  
+  <!-- CSS spécifique Programmes -->
+  <style>
+    /* Styles spécifiques pour les programmes */
+    .programme-hero {
+      background: linear-gradient(rgba(27, 20, 100, 0.85), rgba(138, 43, 226, 0.85)),
+                  url('https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+      background-size: cover;
+      background-position: center;
+      color: white;
+      text-align: center;
+      padding: 100px 20px;
+      margin-top: 0;
+      border-radius: 0 0 40px 40px;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .programme-hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: radial-gradient(circle at center, transparent 20%, rgba(0,0,0,0.3) 100%);
+    }
+    
+    .programme-hero h2 {
+      font-size: 3.5rem;
+      margin-bottom: 20px;
+      text-shadow: 3px 3px 6px rgba(0,0,0,0.3);
+      position: relative;
+      animation: fadeInUp 1s ease;
+    }
+    
+    .programme-hero p {
+      font-size: 1.5rem;
+      max-width: 800px;
+      margin: 0 auto;
+      position: relative;
+      animation: fadeInUp 1s ease 0.2s forwards;
+      opacity: 0;
+    }
+    
+    /* Grille des émissions */
+    .emissions-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+      gap: 30px;
+      max-width: 1200px;
+      margin: 60px auto;
+      padding: 0 20px;
+    }
+    
+    /* Filtres par catégorie */
+    .filters {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin: 40px auto;
+      max-width: 1200px;
+      padding: 0 20px;
+    }
+    
+    .filter-btn {
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--primary-blue);
+      border: 2px solid var(--primary-blue);
+      padding: 12px 25px;
+      border-radius: 30px;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+    
+    .filter-btn:hover,
+    .filter-btn.active {
+      background: var(--primary-blue);
+      color: white;
+      transform: translateY(-3px);
+      box-shadow: 0 10px 20px rgba(27, 20, 100, 0.2);
+    }
+    
+    /* Carte d'émission améliorée */
+    .emission-card {
+      background: white;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      transition: all 0.3s ease;
+      position: relative;
+    }
+    
+    .emission-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+    }
+    
+    .emission-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: linear-gradient(to right, var(--accent-orange), var(--purple));
+    }
+    
+    .emission-image {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    
+    .emission-card:hover .emission-image {
+      transform: scale(1.05);
+    }
+    
+    .emission-content {
+      padding: 25px;
+      text-align: center;
+    }
+    
+    .emission-time {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      background: var(--accent-orange);
+      color: white;
+      padding: 8px 15px;
+      border-radius: 20px;
+      font-weight: bold;
+      font-size: 14px;
+      box-shadow: 0 4px 10px rgba(255, 165, 0, 0.3);
+    }
+    
+    .emission-title {
+      color: var(--primary-blue);
+      font-size: 1.5rem;
+      margin-bottom: 15px;
+      font-weight: bold;
+    }
+    
+    .emission-desc {
+      color: var(--gray-medium);
+      font-size: 1rem;
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+    
+    .emission-category {
+      display: inline-block;
+      background: rgba(27, 20, 100, 0.1);
+      color: var(--primary-blue);
+      padding: 6px 15px;
+      border-radius: 15px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 15px;
+    }
+    
+    /* Programme du jour */
+    .today-program {
+      background: linear-gradient(135deg, var(--primary-blue) 0%, var(--secondary-blue) 100%);
+      border-radius: 25px;
+      padding: 40px;
+      color: white;
+      max-width: 1200px;
+      margin: 60px auto;
+      box-shadow: 0 15px 40px rgba(27, 20, 100, 0.2);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .today-program::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: linear-gradient(to right, var(--accent-orange), var(--purple));
+    }
+    
+    .today-program h3 {
+      color: var(--accent-orange);
+      font-size: 2rem;
+      margin-bottom: 30px;
+      text-align: center;
+    }
+    
+    .schedule-list {
+      list-style: none;
+      padding: 0;
+    }
+    
+    .schedule-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 20px;
+      margin-bottom: 10px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+      transition: all 0.3s ease;
+    }
+    
+    .schedule-item:hover {
+      background: rgba(255, 255, 255, 0.2);
+      transform: translateX(10px);
+    }
+    
+    .schedule-item.current {
+      background: rgba(255, 165, 0, 0.3);
+      border-left: 4px solid var(--accent-orange);
+    }
+    
+    .schedule-time {
+      font-weight: bold;
+      color: var(--accent-orange);
+      font-size: 1.1rem;
+      min-width: 100px;
+    }
+    
+    .schedule-program {
+      flex: 1;
+      font-size: 1.1rem;
+    }
+    
+    /* Responsive */
+    @media (max-width: 768px) {
+      .programme-hero h2 {
+        font-size: 2.5rem;
+      }
+      
+      .programme-hero p {
+        font-size: 1.2rem;
+      }
+      
+      .emissions-grid {
+        grid-template-columns: 1fr;
+        padding: 0 15px;
+      }
+      
+      .filters {
+        gap: 10px;
+        padding: 0 15px;
+      }
+      
+      .filter-btn {
+        padding: 10px 20px;
+        font-size: 14px;
+      }
+      
+      .today-program {
+        padding: 30px 20px;
+        margin: 40px 15px;
+      }
+      
+      .schedule-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+      }
+      
+      .schedule-time {
+        min-width: auto;
+      }
+    }
+    
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- BADGE LIVE -->
+<div class="live-badge">
+  <i class="fas fa-broadcast-tower"></i> EN DIRECT
+</div>
+
+<!-- HEADER -->
+<header>
+  <div class="container">
+    <div class="branding">
+      <img src="images/logoradio.jpg" alt="Light Radio 93.9 FM">
+      <h1>Light Radio <span>93.9 FM</span></h1>
+    </div>
+
+    <nav>
+      <ul>
+        <li><a href="index.html">HOME</a></li>
+        <li><a href="programmes.html" class="active">PROGRAMMES</a></li>
+        <li><a href="equipe.html">NOTRE ÉQUIPE</a></li>
+        <li><a href="replay.html">REPLAY</a></li>
+        <li><a href="evenements.html">ÉVÉNEMENTS</a></li>
+        <li><a href="bible.html">BIBLE CHEZ VOUS</a></li>
+        <li><a href="catalogue.html">CATALOGUE</a></li>
+        <li><a href="audimat.html">AUDIMAT</a></li>
+        <li><a href="societe.html">SOCIÉTÉ</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="programme-hero">
+  <div class="container">
+    <h2>Nos Programmes</h2>
+    <p>Découvrez nos émissions inspirantes pour toute la famille, 24h/24</p>
+  </div>
+</section>
+
+<!-- FILTRES -->
+<div class="filters">
+  <button class="filter-btn active" onclick="filterEmissions('all')">Toutes les émissions</button>
+  <button class="filter-btn" onclick="filterEmissions('spiritualite')">Spiritualité</button>
+  <button class="filter-btn" onclick="filterEmissions('musique')">Musique</button>
+  <button class="filter-btn" onclick="filterEmissions('enseignement')">Enseignements</button>
+  <button class="filter-btn" onclick="filterEmissions('actualite')">Actualité</button>
+</div>
+
+<!-- PROGRAMME DU JOUR -->
+<section class="today-program">
+  <div class="container">
+    <h3><i class="fas fa-calendar-alt"></i> Programme d'aujourd'hui</h3>
+    <ul class="schedule-list">
+      <li class="schedule-item current">
+        <span class="schedule-time">05h00 - 06h00</span>
+        <span class="schedule-program">Couleur Matinale - Motivation du jour</span>
+      </li>
+      <li class="schedule-item">
+        <span class="schedule-time">06h00 - 07h00</span>
+        <span class="schedule-program">Prédications - Édification spirituelle</span>
+      </li>
+      <li class="schedule-item">
+        <span class="schedule-time">07h30 - 08h30</span>
+        <span class="schedule-program">Enseignements bibliques</span>
+      </li>
+      <li class="schedule-item">
+        <span class="schedule-time">09h00 - 10h00</span>
+        <span class="schedule-program">Prestige Gospel - Musique inspirante</span>
+      </li>
+      <li class="schedule-item">
+        <span class="schedule-time">10h30 - 11h00</span>
+        <span class="schedule-program">Temps de Rest - Méditation</span>
+      </li>
+      <li class="schedule-item">
+        <span class="schedule-time">11h30 - 12h30</span>
+        <span class="schedule-program">Plateau des Communicateurs - Débats</span>
+      </li>
+      <li class="schedule-item">
+        <span class="schedule-time">21h15 - 22h00</span>
+        <span class="schedule-program">Plume Éclairée - Littérature chrétienne</span>
+      </li>
+      <li class="schedule-item">
+        <span class="schedule-time">22h00 - 23h00</span>
+        <span class="schedule-program">La Nuit de l'Église - Adoration</span>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- GRILLE DES ÉMISSIONS -->
+<div class="emissions-grid" id="emissionsContainer">
+  
+  <!-- ÉMISSION 1 -->
+  <div class="emission-card" data-category="spiritualite">
+    <div class="emission-time">05h00 - 06h00</div>
+    <img src="images/couleur_matinale.jpg" alt="Couleur Matinale" class="emission-image">
+    <div class="emission-content">
+      <span class="emission-category">Spiritualité & Motivation</span>
+      <h3 class="emission-title">Couleur Matinale</h3>
+      <p class="emission-desc">
+        Commencez votre journée avec motivation, prière et réflexions inspirantes 
+        pour bien démarrer la journée dans la présence de Dieu.
+      </p>
+      <div style="color: var(--accent-orange); font-weight: bold;">
+        <i class="fas fa-clock"></i> Lundi au Vendredi
+      </div>
+    </div>
+  </div>
+  
+  <!-- ÉMISSION 2 -->
+  <div class="emission-card" data-category="spiritualite">
+    <div class="emission-time">06h00 - 07h00</div>
+    <img src="images/predication.jpg" alt="Prédications" class="emission-image">
+    <div class="emission-content">
+      <span class="emission-category">Édification spirituelle</span>
+      <h3 class="emission-title">Prédications</h3>
+      <p class="emission-desc">
+        Messages puissants et enseignements bibliques pour fortifier votre foi 
+        et vous édifier spirituellement chaque matin.
+      </p>
+      <div style="color: var(--accent-orange); font-weight: bold;">
+        <i class="fas fa-clock"></i> Tous les jours
+      </div>
+    </div>
+  </div>
+  
+  <!-- ÉMISSION 3 -->
+  <div class="emission-card" data-category="enseignement">
+    <div class="emission-time">07h30 - 08h30</div>
+    <img src="images/enseignement.jpg" alt="Enseignements" class="emission-image">
+    <div class="emission-content">
+      <span class="emission-category">Étude biblique</span>
+      <h3 class="emission-title">Enseignements Bibliques</h3>
+      <p class="emission-desc">
+        Approfondissement des Écritures et conseils pratiques pour vivre une 
+        vie chrétienne équilibrée et victorieuse.
+      </p>
+      <div style="color: var(--accent-orange); font-weight: bold;">
+        <i class="fas fa-clock"></i> Lundi au Samedi
+      </div>
+    </div>
+  </div>
+  
+  <!-- ÉMISSION 4 -->
+  <div class="emission-card" data-category="musique">
+    <div class="emission-time">09h00 - 10h00</div>
+    <img src="images/prestige_gospel.jpg" alt="Prestige Gospel" class="emission-image">
+    <div class="emission-content">
+      <span class="emission-category">Musique Gospel</span>
+      <h3 class="emission-title">Prestige Gospel</h3>
+      <p class="emission-desc">
+        Le meilleur du gospel local et international. Une sélection musicale 
+        qui nourrit l'âme et élève l'esprit vers le Créateur.
+      </p>
+      <div style="color: var(--accent-orange); font-weight: bold;">
+        <i class="fas fa-clock"></i> Tous les jours
+      </div>
+    </div>
+  </div>
+  
+  <!-- ÉMISSION 5 -->
+  <div class="emission-card" data-category="spiritualite">
+    <div class="emission-time">10h30 - 11h00</div>
+    <img src="images/temps_rest.jpg" alt="Temps de Rest" class="emission-image">
+    <div class="emission-content">
+      <span class="emission-category">Méditation & Paix</span>
+      <h3 class="emission-title">Temps de Rest</h3>
+      <p class="emission-desc">
+        Moments de paix, méditation et prière dans la présence de Dieu. 
+        Un moment de repos spirituel au milieu de la journée.
+      </p>
+      <div style="color: var(--accent-orange); font-weight: bold;">
+        <i class="fas fa-clock"></i> Lundi au Vendredi
+      </div>
+    </div>
+  </div>
+  
+  <!-- ÉMISSION 6 -->
+  <div class="emission-card" data-category="actualite">
+    <div class="emission-time">11h30 - 12h30</div>
+    <img src="images/plateau.jpg" alt="Plateau des Communicateurs" class="emission-image">
+    <div class="emission-content">
+      <span class="emission-category">Débats & Actualité</span>
+      <h3 class="emission-title">Plateau des Communicateurs</h3>
+      <p class="emission-desc">
+        Débats, échanges et analyses sur des thèmes sociaux, culturels et 
+        spirituels d'actualité. Des discussions enrichissantes.
+      </p>
+      <div style="color: var(--accent-orange); font-weight: bold;">
+        <i class="fas fa-clock"></i> Mardi et Jeudi
+      </div>
+    </div>
+  </div>
+  
+  <!-- ÉMISSION 7 -->
+  <div class="emission-card" data-category="enseignement">
+    <div class="emission-time">21h15 - 22h00</div>
+    <img src="images/plume_eclairee.jpg" alt="Plume Éclairée" class="emission-image">
+    <div class="emission-content">
+      <span class="emission-category">Littérature & Réflexion</span>
+      <h3 class="emission-title">Plume Éclairée</h3>
+      <p class="emission-desc">
+        Réflexions spirituelles, littérature chrétienne et inspiration. 
+        Un moment de lecture et de méditation avant la nuit.
+      </p>
+      <div style="color: var(--accent-orange); font-weight: bold;">
+        <i class="fas fa-clock"></i> Mercredi et Vendredi
+      </div>
+    </div>
+  </div>
+  
+  <!-- ÉMISSION 8 -->
+  <div class="emission-card" data-category="spiritualite">
+    <div class="emission-time">22h00 - 23h00</div>
+    <img src="images/nuit_eglise.jpg" alt="La Nuit de l'Église" class="emission-image">
+    <div class="emission-content">
+      <span class="emission-category">Adoration & Intercession</span>
+      <h3 class="emission-title">La Nuit de l'Église</h3>
+      <p class="emission-desc">
+        Louange, adoration et intercession pour finir la journée dans la paix 
+        et la communion avec Dieu. Un moment sacré.
+      </p>
+      <div style="color: var(--accent-orange); font-weight: bold;">
+        <i class="fas fa-clock"></i> Tous les soirs
+      </div>
+    </div>
+  </div>
+  
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h3>Light Radio 93.9 FM</h3>
+        <p>Radio chrétienne d'édification, d'espérance et de transformation.</p>
+        <div style="margin-top: 15px;">
+          <i class="fas fa-pray"></i> Une radio qui prie avec vous
+        </div>
+      </div>
+
+      <div>
+        <h3>Contact & Adresse</h3>
+        <p><i class="fas fa-map-marker-alt"></i> Lomé – Togo</p>
+        <p><i class="fas fa-phone"></i> +228 93 79 01 01</p>
+        <p><i class="fas fa-envelope"></i> contact@lightradiotogo.com</p>
+        <p><i class="fas fa-clock"></i> 24h/24, 7j/7</p>
+      </div>
+
+      <div>
+        <h3>Suivez-nous</h3>
+        <p>
+          <a href="#" style="color: white; margin-right: 15px; text-decoration: none;"><i class="fab fa-facebook"></i> Facebook</a><br>
+          <a href="#" style="color: white; margin-right: 15px; text-decoration: none;"><i class="fab fa-youtube"></i> YouTube</a><br>
+          <a href="#" style="color: white; margin-right: 15px; text-decoration: none;"><i class="fab fa-instagram"></i> Instagram</a><br>
+          <a href="#" style="color: white; text-decoration: none;"><i class="fab fa-tiktok"></i> TikTok</a>
+        </p>
+      </div>
+    </div>
+
+    <div class="copy">
+      © 2025 Light Radio 93.9 FM – Tous droits réservés | Une radio au service de Dieu et de la communauté
+    </div>
+  </div>
+</footer>
+
+<!-- WHATSAPP -->
+<a href="https://wa.me/22893790101" class="whatsapp" target="_blank">
+  <i class="fab fa-whatsapp"></i>
+</a>
+
+<!-- Script pour le filtre des émissions -->
+<script>
+  function filterEmissions(category) {
+    // Mettre à jour les boutons actifs
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.classList.remove('active');
+    });
+    event.target.classList.add('active');
+    
+    // Filtrer les cartes d'émissions
+    const cards = document.querySelectorAll('.emission-card');
+    
+    cards.forEach(card => {
+      if (category === 'all' || card.dataset.category === category) {
+        card.style.display = 'block';
+        // Animation d'apparition
+        card.style.animation = 'none';
+        setTimeout(() => {
+          card.style.animation = 'fadeInUp 0.5s ease forwards';
+        }, 10);
+      } else {
+        card.style.display = 'none';
+      }
+    });
+  }
+  
+  // Mettre en évidence l'émission en cours
+  document.addEventListener('DOMContentLoaded', function() {
+    const currentTime = new Date().getHours();
+    const scheduleItems = document.querySelectorAll('.schedule-item');
+    
+    scheduleItems.forEach(item => {
+      const timeText = item.querySelector('.schedule-time').textContent;
+      const startHour = parseInt(timeText.split('h')[0]);
+      const endHour = parseInt(timeText.split(' - ')[1].split('h')[0]);
+      
+      // Si l'heure actuelle est dans cette plage horaire
+      if (currentTime >= startHour && currentTime < endHour) {
+        item.classList.add('current');
+      } else {
+        item.classList.remove('current');
+      }
+    });
+  });
+</script>
+
+<script src="js/player.js"></script>
+
+</body>
+</html>

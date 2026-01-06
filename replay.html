@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Replay & Médias | Light Radio 93.9 FM</title>
+  <meta name="description" content="Replay des émissions, galerie photos et médias de Light Radio 93.9 FM - Ne manquez aucun de nos contenus">
+  
+  <!-- CSS principal -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  
+  <!-- CSS spécifique Replay -->
+  <style>
+    /* Styles spécifiques pour le replay */
+    .replay-hero {
+      background: linear-gradient(rgba(27, 20, 100, 0.85), rgba(138, 43, 226, 0.85)),
+                  url('https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+      background-size: cover;
+      background-position: center;
+      color: white;
+      text-align: center;
+      padding: 100px 20px;
+      margin-top: 0;
+      border-radius: 0 0 40px 40px;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .replay-hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: radial-gradient(circle at center, transparent 20%, rgba(0,0,0,0.3) 100%);
+    }
+    
+    .replay-hero h2 {
+      font-size: 3.5rem;
+      margin-bottom: 20px;
+      text-shadow: 3px 3px 6px rgba(0,0,0,0.3);
+      position: relative;
+      animation: fadeInUp 1s ease;
+    }
+    
+    .replay-hero p {
+      font-size: 1.5rem;
+      max-width: 800px;
+      margin: 0 auto;
+      position: relative;
+      animation: fadeInUp 1s ease 0.2s forwards;
+      opacity: 0;
+    }
+    
+    /* Filtres par catégorie */
+    .replay-filters {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin: 40px auto;
+      max-width: 1200px;
+      padding: 0 20px;
+    }
+    
+    .replay-filter-btn {
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--primary-blue);
+      border: 2px solid var(--primary-blue);
+      padding: 12px 25px;
+      border-radius: 30px;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+    
+    .replay-filter-btn:hover,
+    .replay-filter-btn.active {
+      background: var(--primary-blue);
+      color: white;
+      transform: translateY(-3px);
+      box-shadow: 0 10px 20px rgba(27, 20, 100, 0.2);
+    }
+    
+    /* Grille des contenus */
+    .replay-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+      gap: 30px;
+      max-width: 1200px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+    
+    /* Carte replay améliorée */
+    .replay-card {
+      background: white;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      transition: all 0.3s ease;
+      position: relative;
+    }
+    
+    .replay-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+    }
+    
+    .replay-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: linear-gradient(to right, var(--accent-orange), var(--purple));
+    }
+    
+    .replay-image {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    
+    .replay-card:hover .replay-image {
+      transform: scale(1.05);
+    }
+    
+    .replay-content {
+      padding: 25px;
+      text-align: center;
+    }
+    
+    .replay-category {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      background: var(--primary-blue);
+      color: white;
+      padding: 6px 12px;
+      border-radius: 15px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      z-index: 1;
+    }
+    
+    .replay-title {
+      color: var(--primary-blue);
+      font-size: 1.5rem;
+      margin-bottom: 15px;
+      font-weight: bold;
+    }
+    
+    .replay-desc {
+      color: var(--gray-medium);
+      font-size: 1rem;
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+    
+    .replay-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: var(--accent-orange);
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+    
+    .replay-btn {
+      background: linear-gradient(135deg, var(--accent-orange) 0%, var(--light-orange) 100%);
+      color: white;
+      border: none;
+      padding: 12px 30px;
+      border-radius: 25px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    .replay-btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 10px 20px rgba(255, 165, 0, 0.3);
+    }
+    
+    /* Section vidéo principale */
+    .featured-video {
+      max-width: 1200px;
+      margin: 60px auto;
+      padding: 0 20px;
+    }
+    
+    .video-container {
+      background: white;
+      border-radius: 25px;
+      overflow: hidden;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+    }
+    
+    .video-header {
+      background: linear-gradient(135deg, var(--primary-blue) 0%, var(--secondary-blue) 100%);
+      color: white;
+      padding: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    
+    .video-header h3 {
+      color: var(--accent-orange);
+      font-size: 1.8rem;
+    }
+    
+    .video-frame-large {
+      width: 100%;
+      height: 400px;
+    }
+    
+    /* Galerie photos */
+    .photo-gallery {
+      max-width: 1200px;
+      margin: 60px auto;
+      padding: 0 20px;
+    }
+    
+    .gallery-header {
+      background: linear-gradient(135deg, var(--primary-blue) 0%, var(--secondary-blue) 100%);
+      color: white;
+      padding: 25px;
+      border-radius: 25px 25px 0 0;
+      text-align: center;
+      margin-bottom: 0;
+    }
+    
+    .gallery-header h3 {
+      color: var(--accent-orange);
+      font-size: 2rem;
+    }
+    
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 15px;
+      background: white;
+      padding: 30px;
+      border-radius: 0 0 25px 25px;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+    }
+    
+    .gallery-item {
+      border-radius: 15px;
+      overflow: hidden;
+      height: 200px;
+      position: relative;
+      cursor: pointer;
+      transition: transform 0.3s ease;
+    }
+    
+    .gallery-item:hover {
+      transform: scale(1.05);
+    }
+    
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    
+    /* Section téléchargements */
+    .downloads-section {
+      background: linear-gradient(135deg, var(--primary-blue) 0%, var(--secondary-blue) 100%);
+      border-radius: 25px;
+      padding: 40px;
+      color: white;
+      max-width: 1200px;
+      margin: 60px auto;
+      box-shadow: 0 15px 40px rgba(27, 20, 100, 0.2);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .downloads-section::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: linear-gradient(to right, var(--accent-orange), var(--purple));
+    }
+    
+    .downloads-section h3 {
+      color: var(--accent-orange);
+      font-size: 2rem;
+      margin-bottom: 30px;
+      text-align: center;
+    }
+    
+    .downloads-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+    
+    .download-card {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 25px;
+      border-radius: 15px;
+      text-align: center;
+      transition: transform 0.3s ease;
+    }
+    
+    .download-card:hover {
+      transform: translateY(-5px);
+      background: rgba(255, 255, 255, 0.15);
+    }
+    
+    .download-card i {
+      font-size: 40px;
+      color: var(--accent-orange);
+      margin-bottom: 15px;
+    }
+    
+    .download-btn {
+      background: var(--accent-orange);
+      color: white;
+      border: none;
+      padding: 10px 25px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-weight: 600;
+      margin-top: 15px;
+      transition: all 0.3s ease;
+    }
+    
+    .download-btn:hover {
+      background: var(--light-orange);
+      transform: scale(1.05);
+    }
+    
+    /* Responsive */
+    @media (max-width: 768px) {
+      .replay-hero h2 {
+        font-size: 2.5rem;
+      }
+      
+      .replay-hero p {
+        font-size: 1.2rem;
+      }
+      
+      .replay-grid {
+        grid-template-columns: 1fr;
+        padding: 0 15px;
+      }
+      
+      .replay-filters {
+        gap: 10px;
+        padding: 0 15px;
+      }
+      
+      .replay-filter-btn {
+        padding: 10px 20px;
+        font-size: 14px;
+      }
+      
+      .video-frame-large {
+        height: 250px;
+      }
+      
+      .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+        padding: 20px;
+      }
+      
+      .downloads-section {
+        padding: 30px 20px;
+        margin: 40px 15px;
+      }
+      
+      .downloads-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- BADGE LIVE -->
+<div class="live-badge">
+  <i class="fas fa-broadcast-tower"></i> EN DIRECT
+</div>
+
+<!-- HEADER -->
+<header>
+  <div class="container">
+    <div class="branding">
+      <img src="images/logoradio.jpg" alt="Light Radio 93.9 FM">
+      <h1>Light Radio <span>93.9 FM</span></h1>
+    </div>
+
+    <nav>
+      <ul>
+        <li><a href="index.html">HOME</a></li>
+        <li><a href="programmes.html">PROGRAMMES</a></li>
+        <li><a href="equipe.html">NOTRE ÉQUIPE</a></li>
+        <li><a href="replay.html" class="active">REPLAY</a></li>
+        <li><a href="evenements.html">ÉVÉNEMENTS</a></li>
+        <li><a href="bible.html">BIBLE CHEZ VOUS</a></li>
+        <li><a href="catalogue.html">CATALOGUE</a></li>
+        <li><a href="audimat.html">AUDIMAT</a></li>
+        <li><a href="societe.html">SOCIÉTÉ</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="replay-hero">
+  <div class="container">
+    <h2>Replay & Médias</h2>
+    <p>Revivez nos meilleurs moments, découvrez nos photos et téléchargez nos contenus</p>
+  </div>
+</section>
+
+<!-- FILTRES -->
+<div class="replay-filters">
+  <button class="replay-filter-btn active" onclick="filterReplay('all')">Tous les contenus</button>
+  <button class="replay-filter-btn" onclick="filterReplay('videos')">Vidéos</button>
+  <button class="replay-filter-btn" onclick="filterReplay('audios')">Audios</button>
+  <button class="replay-filter-btn" onclick="filterReplay('photos')">Photos</button>
+  <button class="replay-filter-btn" onclick="filterReplay('documents')">Documents</button>
+</div>
+
+<!-- VIDÉO À LA UNE -->
+<section class="featured-video">
+  <div class="video-container">
+    <div class="video-header">
+      <h3><i class="fas fa-play-circle"></i> Vidéo à la une</h3>
+      <span style="color: var(--accent-orange); font-weight: bold;">🔴 En vedette</span>
+    </div>
+    <div class="video-frame-large">
+      <iframe src="https://www.youtube.com/embed/q7vArhZa6dc" 
+              width="100%" 
+              height="100%" 
+              frameborder="0" 
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+              allowfullscreen>
+      </iframe>
+    </div>
+  </div>
+</section>
+
+<!-- GRILLE DES REPLAYS -->
+<div class="replay-grid" id="replayContainer">
+  
+  <!-- REPLAY 1 -->
+  <div class="replay-card" data-category="videos">
+    <div class="replay-category">Vidéo</div>
+    <img src="images/replay-video.jpg" alt="VIP L'Invite - Interview spéciale" class="replay-image">
+    <div class="replay-content">
+      <h3 class="replay-title">VIP L'Invite - Interview spéciale</h3>
+      <p class="replay-desc">
+        Interview exclusive avec Pasteur Michel OBOULA. Un moment fort de partage 
+        spirituel et d'enseignements bibliques.
+      </p>
+      <div class="replay-meta">
+        <span><i class="far fa-clock"></i> 45 min</span>
+        <span><i class="far fa-calendar"></i> 15 Mars 2025</span>
+      </div>
+      <button class="replay-btn">
+        <i class="fas fa-play"></i> Regarder
+      </button>
+    </div>
+  </div>
+  
+  <!-- REPLAY 2 -->
+  <div class="replay-card" data-category="audios">
+    <div class="replay-category">Audio</div>
+    <img src="images/predication.jpg" alt="Prédication du dimanche" class="replay-image">
+    <div class="replay-content">
+      <h3 class="replay-title">Prédication du Dimanche</h3>
+      <p class="replay-desc">
+        Message puissant du Pasteur Samuel ADJAFI sur le thème "La Victoire en Christ". 
+        Une prédication qui transforme des vies.
+      </p>
+      <div class="replay-meta">
+        <span><i class="far fa-clock"></i> 1h 15min</span>
+        <span><i class="far fa-calendar"></i> 12 Mars 2025</span>
+      </div>
+      <button class="replay-btn">
+        <i class="fas fa-headphones"></i> Écouter
+      </button>
+    </div>
+  </div>
+  
+  <!-- REPLAY 3 -->
+  <div class="replay-card" data-category="videos">
+    <div class="replay-category">Vidéo</div>
+    <img src="images/enseignement.jpg" alt="Enseignement biblique" class="replay-image">
+    <div class="replay-content">
+      <h3 class="replay-title">Enseignement : La Prière Efficace</h3>
+      <p class="replay-desc">
+        Série d'enseignements sur la prière. Comment développer une vie de prière 
+        efficace et transformer votre communion avec Dieu.
+      </p>
+      <div class="replay-meta">
+        <span><i class="far fa-clock"></i> 35 min</span>
+        <span><i class="far fa-calendar"></i> 10 Mars 2025</span>
+      </div>
+      <button class="replay-btn">
+        <i class="fas fa-play"></i> Regarder
+      </button>
+    </div>
+  </div>
+  
+  <!-- REPLAY 4 -->
+  <div class="replay-card" data-category="photos">
+    <div class="replay-category">Photos</div>
+    <img src="images/shoot-photo.jpg" alt="Galerie événement" class="replay-image">
+    <div class="replay-content">
+      <h3 class="replay-title">Shoot Photos Light</h3>
+      <p class="replay-desc">
+        Galerie exclusive des coulisses de Light Radio. Découvrez les moments 
+        privilégiés de notre équipe en action.
+      </p>
+      <div class="replay-meta">
+        <span><i class="far fa-images"></i> 48 photos</span>
+        <span><i class="far fa-calendar"></i> 8 Mars 2025</span>
+      </div>
+      <button class="replay-btn">
+        <i class="fas fa-eye"></i> Voir la galerie
+      </button>
+    </div>
+  </div>
+  
+  <!-- REPLAY 5 -->
+  <div class="replay-card" data-category="audios">
+    <div class="replay-category">Audio</div>
+    <img src="images/prestige_gospel.jpg" alt="Session louange" class="replay-image">
+    <div class="replay-content">
+      <h3 class="replay-title">Session Louange & Adoration</h3>
+      <p class="replay-desc">
+        Moment intense de louange et d'adoration avec l'équipe de Light Radio. 
+        Des chants qui élèvent l'âme vers le Créateur.
+      </p>
+      <div class="replay-meta">
+        <span><i class="far fa-clock"></i> 1h 30min</span>
+        <span><i class="far fa-calendar"></i> 5 Mars 2025</span>
+      </div>
+      <button class="replay-btn">
+        <i class="fas fa-headphones"></i> Écouter
+      </button>
+    </div>
+  </div>
+  
+  <!-- REPLAY 6 -->
+  <div class="replay-card" data-category="videos">
+    <div class="replay-category">Vidéo</div>
+    <img src="images/publireportage.jpg" alt="Publireportage" class="replay-image">
+    <div class="replay-content">
+      <h3 class="replay-title">Publireportage Spécial</h3>
+      <p class="replay-desc">
+        Reportage sur l'impact de Light Radio dans la communauté. Témoignages 
+        inspirants et projets sociaux soutenus par notre radio.
+      </p>
+      <div class="replay-meta">
+        <span><i class="far fa-clock"></i> 28 min</span>
+        <span><i class="far fa-calendar"></i> 3 Mars 2025</span>
+      </div>
+      <button class="replay-btn">
+        <i class="fas fa-play"></i> Regarder
+      </button>
+    </div>
+  </div>
+  
+</div>
+
+<!-- GALERIE PHOTOS -->
+<section class="photo-gallery">
+  <div class="gallery-header">
+    <h3><i class="fas fa-camera"></i> Galerie Photos Light Radio</h3>
+    <p>Moments capturés, souvenirs partagés</p>
+  </div>
+  <div class="gallery-grid">
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1563089145-599997674d42?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Studio Radio">
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Équipe en action">
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Événement spécial">
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1508700115892-45ecd05ae2ad?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Interview">
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=60" alt="Coulisses">
+    </div>
+    <div class="gallery-item">
+      <img src="https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=60" alt="Émission en direct">
+    </div>
+  </div>
+</section>
+
+<!-- TÉLÉCHARGEMENTS -->
+<section class="downloads-section">
+  <div class="container">
+    <h3><i class="fas fa-download"></i> Téléchargements</h3>
+    <div class="downloads-grid">
+      <div class="download-card">
+        <i class="fas fa-file-pdf"></i>
+        <h4>Programmes du mois</h4>
+        <p>Grille complète des programmes de mars 2025</p>
+        <button class="download-btn">Télécharger PDF</button>
+      </div>
+      <div class="download-card">
+        <i class="fas fa-file-audio"></i>
+        <h4>Messages audio</h4>
+        <p>Collection de prédications et enseignements</p>
+        <button class="download-btn">Télécharger MP3</button>
+      </div>
+      <div class="download-card">
+        <i class="fas fa-images"></i>
+        <h4>Photos HD</h4>
+        <p>Galerie photos en haute définition</p>
+        <button class="download-btn">Télécharger ZIP</button>
+      </div>
+      <div class="download-card">
+        <i class="fas fa-book"></i>
+        <h4>Guide d'écoute</h4>
+        <p>Guide complet pour bien profiter de Light Radio</p>
+        <button class="download-btn">Télécharger PDF</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h3>Light Radio 93.9 FM</h3>
+        <p>Radio chrétienne d'édification, d'espérance et de transformation.</p>
+        <div style="margin-top: 15px;">
+          <i class="fas fa-pray"></i> Une radio qui prie avec vous
+        </div>
+      </div>
+
+      <div>
+        <h3>Contact & Adresse</h3>
+        <p><i class="fas fa-map-marker-alt"></i> Lomé – Togo</p>
+        <p><i class="fas fa-phone"></i> +228 93 79 01 01</p>
+        <p><i class="fas fa-envelope"></i> contact@lightradiotogo.com</p>
+        <p><i class="fas fa-clock"></i> 24h/24, 7j/7</p>
+      </div>
+
+      <div>
+        <h3>Suivez-nous</h3>
+        <p>
+          <a href="#" style="color: white; margin-right: 15px; text-decoration: none;"><i class="fab fa-facebook"></i> Facebook</a><br>
+          <a href="#" style="color: white; margin-right: 15px; text-decoration: none;"><i class="fab fa-youtube"></i> YouTube</a><br>
+          <a href="#" style="color: white; margin-right: 15px; text-decoration: none;"><i class="fab fa-instagram"></i> Instagram</a><br>
+          <a href="#" style="color: white; text-decoration: none;"><i class="fab fa-tiktok"></i> TikTok</a>
+        </p>
+      </div>
+    </div>
+
+    <div class="copy">
+      © 2025 Light Radio 93.9 FM – Tous droits réservés | Une radio au service de Dieu et de la communauté
+    </div>
+  </div>
+</footer>
+
+<!-- WHATSAPP -->
+<a href="https://wa.me/22893790101" class="whatsapp" target="_blank">
+  <i class="fab fa-whatsapp"></i>
+</a>
+
+<!-- Script pour le filtre des replays -->
+<script>
+  function filterReplay(category) {
+    // Mettre à jour les boutons actifs
+    document.querySelectorAll('.replay-filter-btn').forEach(btn => {
+      btn.classList.remove('active');
+    });
+    event.target.classList.add('active');
+    
+    // Filtrer les cartes de replay
+    const cards = document.querySelectorAll('.replay-card');
+    
+    cards.forEach(card => {
+      if (category === 'all' || card.dataset.category === category) {
+        card.style.display = 'block';
+        // Animation d'apparition
+        card.style.animation = 'none';
+        setTimeout(() => {
+          card.style.animation = 'fadeInUp 0.5s ease forwards';
+        }, 10);
+      } else {
+        card.style.display = 'none';
+      }
+    });
+  }
+  
+  // Galerie photos lightbox (simple)
+  document.addEventListener('DOMContentLoaded', function() {
+    const galleryItems = document.querySelectorAll('.gallery-item');
+    
+    galleryItems.forEach(item => {
+      item.addEventListener('click', function() {
+        const imgSrc = this.querySelector('img').src;
+        // Ici, vous pourriez implémenter une lightbox plus sophistiquée
+        window.open(imgSrc, '_blank');
+      });
+    });
+  });
+</script>
+
+<script src="js/player.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Catalogue des Souvenirs | Light Radio 93.9 FM</title>
+  <meta name="description" content="Catalogue des souvenirs, produits et ressources de Light Radio 93.9 FM - Collectez vos moments préférés">
+  
+  <!-- CSS principal -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  
+  <!-- CSS spécifique Catalogue -->
+  <style>
+    /* Styles spécifiques pour le catalogue */
+    .catalogue-hero {
+      background: linear-gradient(rgba(27, 20, 100, 0.85), rgba(138, 43, 226, 0.85)),
+                  url('https://images.unsplash.com/photo-1460661419201-fd4cecdf8a8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+      background-size: cover;
+      background-position: center;
+      color: white;
+      text-align: center;
+      padding: 100px 20px;
+      margin-top: 0;
+      border-radius: 0 0 40px 40px;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .catalogue-hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: radial-gradient(circle at center, transparent 20%, rgba(0,0,0,0.3) 100%);
+    }
+    
+    .catalogue-hero h2 {
+      font-size: 3.5rem;
+      margin-bottom: 20px;
+      text-shadow: 3px 3px 6px rgba(0,0,0,0.3);
+      position: relative;
+      animation: fadeInUp 1s ease;
+    }
+    
+    .catalogue-hero p {
+      font-size: 1.5rem;
+      max-width: 800px;
+      margin: 0 auto;
+      position: relative;
+      animation: fadeInUp 1s ease 0.2s forwards;
+      opacity: 0;
+    }
+    
+    /* Filtres par catégorie */
+    .catalogue-filters {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin: 40px auto;
+      max-width: 1200px;
+      padding: 0 20px;
+    }
+    
+    .catalogue-filter-btn {
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--primary-blue);
+      border: 2px solid var(--primary-blue);
+      padding: 12px 25px;
+      border-radius: 30px;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+    
+    .catalogue-filter-btn:hover,
+    .catalogue-filter-btn.active {
+      background: var(--primary-blue);
+      color: white;
+      transform: translateY(-3px);
+      box-shadow: 0 10px 20px rgba(27, 20, 100, 0.2);
+    }
+    
+    /* Grille des produits */
+    .catalogue-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 30px;
+      max-width: 1200px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+    
+    /* Carte produit améliorée */
+    .product-card {
+      background: white;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      transition: all 0.3s ease;
+      position: relative;
+    }
+    
+    .product-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+    }
+    
+    .product-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: linear-gradient(to right, var(--accent-orange), var(--purple));
+    }
+    
+    .product-image {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    
+    .product-card:hover .product-image {
+      transform: scale(1.05);
+    }
+    
+    .product-content {
+      padding: 25px;
+      text-align: center;
+    }
+    
+    .product-category {
+      position: absolute;
+      top: 15px;
+      left: 15px;
+      background: var(--primary-blue);
+      color: white;
+      padding: 6px 12px;
+      border-radius: 15px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      z-index: 1;
+    }
+    
+    .product-badge {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      background: var(--accent-orange);
+      color: white;
+      padding: 6px 10px;
+      border-radius: 15px;
+      font-size: 0.8rem;
+      font-weight: bold;
+      z-index: 1;
+    }
+    
+    .product-title {
+      color: var(--primary-blue);
+      font-size: 1.5rem;
+      margin-bottom: 15px;
+      font-weight: bold;
+    }
+    
+    .product-desc {
+      color: var(--gray-medium);
+      font-size: 1rem;
+      line-height: 1.6;
+      margin-bottom: 20px;
+      min-height: 80px;
+    }
+    
+    .product-price {
+      color: var(--accent-orange);
+      font-size: 1.8rem;
+      font-weight: bold;
+      margin-bottom: 20px;
+    }
+    
+    .product-old-price {
+      text-decoration: line-through;
+      color: var(--gray-medium);
+      font-size: 1.2rem;
+      margin-right: 10px;
+    }
+    
+    .product-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+    }
+    
+    .product-btn {
+      flex: 1;
+      padding: 12px 20px;
+      border-radius: 25px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      border: 2px solid var(--primary-blue);
+      background: white;
+      color: var(--primary-blue);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    
+    .product-btn.primary {
+      background: var(--primary-blue);
+      color: white;
+      border-color: var(--primary-blue);
+    }
+    
+    .product-btn.secondary {
+      background: var(--accent-orange);
+      color: white;
+      border-color: var(--accent-orange);
+    }
+    
+    .product-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    }
+    
+    /* Section collections */
+    .collections-section {
+      max-width: 1200px;
+      margin: 60px auto;
+      padding: 0 20px;
+    }
+    
+    .collections-header {
+      background: linear-gradient(135deg, var(--primary-blue) 0%, var(--secondary-blue) 100%);
+      color: white;
+      padding: 25px;
+      border-radius: 25px 25px 0 0;
+      text-align: center;
+      margin-bottom: 0;
+    }
+    
+    .collections-header h3 {
+      color: var(--accent-orange);
+      font-size: 2rem;
+    }
+    
+    .collections-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      background: white;
+      padding: 30px;
+      border-radius: 0 0 25px 25px;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+    }
+    
+    .collection-card {
+      background: var(--light-bg);
+      border-radius: 15px;
+      padding: 25px;
+      text-align: center;
+      transition: all 0.3s ease;
+      border: 2px solid transparent;
+    }
+    
+    .collection-card:hover {
+      border-color: var(--accent-orange);
+      transform: translateY(-5px);
+    }
+    
+    .collection-card i {
+      font-size: 3rem;
+      color: var(--primary-blue);
+      margin-bottom: 20px;
+      display: block;
+    }
+    
+    .collection-card h4 {
+      color: var(--primary-blue);
+      font-size: 1.3rem;
+      margin-bottom: 10px;
+    }
+    
+    .collection-card p {
+      color: var(--gray-medium);
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+    
+    /* Section abonnements */
+    .subscriptions-section {
+      background: linear-gradient(135deg, var(--primary-blue) 0%, var(--secondary-blue) 100%);
+      border-radius: 25px;
+      padding: 40px;
+      color: white;
+      max-width: 1200px;
+      margin: 60px auto;
+      box-shadow: 0 15px 40px rgba(27, 20, 100, 0.2);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .subscriptions-section::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: linear-gradient(to right, var(--accent-orange), var(--purple));
+    }
+    
+    .subscriptions-section h3 {
+      color: var(--accent-orange);
+      font-size: 2rem;
+      text-align: center;
+      margin-bottom: 40px;
+    }
+    
+    .subscriptions-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+    }
+    
+    .subscription-card {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      padding: 30px;
+      text-align: center;
+      transition: all 0.3s ease;
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    
+    .subscription-card.featured {
+      background: rgba(255, 165, 0, 0.2);
+      border-color: var(--accent-orange);
+      transform: scale(1.05);
+    }
+    
+    .subscription-card:hover {
+      transform: translateY(-10px);
+      background: rgba(255, 255, 255, 0.15);
+    }
+    
+    .subscription-card h4 {
+      font-size: 1.5rem;
+      margin-bottom: 15px;
+      color: white;
+    }
+    
+    .subscription-price {
+      font-size: 2.5rem;
+      font-weight: bold;
+      color: var(--accent-orange);
+      margin-bottom: 20px;
+    }
+    
+    .subscription-features {
+      list-style: none;
+      padding: 0;
+      margin-bottom: 30px;
+      text-align: left;
+    }
+    
+    .subscription-features li {
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    .subscription-features i {
+      color: var(--accent-orange);
+    }
+    
+    .subscription-btn {
+      background: var(--accent-orange);
+      color: white;
+      border: none;
+      padding: 12px 30px;
+      border-radius: 25px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      width: 100%;
+    }
+    
+    .subscription-btn:hover {
+      background: var(--light-orange);
+      transform: translateY(-3px);
+      box-shadow: 0 10px 20px rgba(255, 165, 0, 0.3);
+    }
+    
+    /* Panier flottant */
+    .cart-floating {
+      position: fixed;
+      bottom: 100px;
+      right: 30px;
+      background: var(--primary-blue);
+      color: white;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      box-shadow: 0 5px 20px rgba(27, 20, 100, 0.3);
+      cursor: pointer;
+      transition: all 0.3s ease;
+      z-index: 999;
+    }
+    
+    .cart-floating:hover {
+      background: var(--secondary-blue);
+      transform: scale(1.1);
+    }
+    
+    .cart-count {
+      position: absolute;
+      top: -5px;
+      right: -5px;
+      background: var(--accent-orange);
+      color: white;
+      width: 25px;
+      height: 25px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      font-weight: bold;
+    }
+    
+    /* Responsive */
+    @media (max-width: 768px) {
+      .catalogue-hero h2 {
+        font-size: 2.5rem;
+      }
+      
+      .catalogue-hero p {
+        font-size: 1.2rem;
+      }
+      
+      .catalogue-grid {
+        grid-template-columns: 1fr;
+        padding: 0 15px;
+      }
+      
+      .catalogue-filters {
+        gap: 10px;
+        padding: 0 15px;
+      }
+      
+      .catalogue-filter-btn {
+        padding: 10px 20px;
+        font-size: 14px;
+      }
+      
+      .collections-grid {
+        grid-template-columns: 1fr;
+        padding: 20px;
+      }
+      
+      .subscriptions-section {
+        padding: 30px 20px;
+        margin: 40px 15px;
+      }
+      
+      .subscriptions-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .subscription-card.featured {
+        transform: none;
+      }
+      
+      .product-actions {
+        flex-direction: column;
+      }
+    }
+    
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- BADGE LIVE -->
+<div class="live-badge">
+  <i class="fas fa-broadcast-tower"></i> EN DIRECT
+</div>
+
+<!-- HEADER -->
+<header>
+  <div class="container">
+    <div class="branding">
+      <img src="images/logoradio.jpg" alt="Light Radio 93.9 FM">
+      <h1>Light Radio <span>93.9 FM</span></h1>
+    </div>
+
+    <nav>
+      <ul>
+        <li><a href="index.html">HOME</a></li>
+        <li><a href="programmes.html">PROGRAMMES</a></li>
+        <li><a href="equipe.html">NOTRE ÉQUIPE</a></li>
+        <li><a href="replay.html">REPLAY</a></li>
+        <li><a href="evenements.html">ÉVÉNEMENTS</a></li>
+        <li><a href="bible.html">BIBLE CHEZ VOUS</a></li>
+        <li><a href="catalogue.html" class="active">CATALOGUE</a></li>
+        <li><a href="audimat.html">AUDIMAT</a></li>
+        <li><a href="societe.html">SOCIÉTÉ</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="catalogue-hero">
+  <div class="container">
+    <h2>Catalogue des Souvenirs</h2>
+    <p>Collectez vos moments préférés et soutenez Light Radio</p>
+  </div>
+</section>
+
+<!-- FILTRES -->
+<div class="catalogue-filters">
+  <button class="catalogue-filter-btn active" onclick="filterProducts('all')">Tous les produits</button>
+  <button class="catalogue-filter-btn" onclick="filterProducts('audio')">Audio</button>
+  <button class="catalogue-filter-btn" onclick="filterProducts('video')">Vidéo</button>
+  <button class="catalogue-filter-btn" onclick="filterProducts('merchandising')">Merchandising</button>
+  <button class="catalogue-filter-btn" onclick="filterProducts('documents')">Documents</button>
+</div>
+
+<!-- COLLECTIONS -->
+<section class="collections-section">
+  <div class="collections-header">
+    <h3><i class="fas fa-box-open"></i> Nos Collections</h3>
+    <p>Découvrez nos différentes collections de souvenirs</p>
+  </div>
+  <div class="collections-grid">
+    <div class="collection-card">
+      <i class="fas fa-microphone-alt"></i>
+      <h4>Collection Audio</h4>
+      <p>Prédications, enseignements et moments forts en version audio</p>
+    </div>
+    <div class="collection-card">
+      <i class="fas fa-video"></i>
+      <h4>Collection Vidéo</h4>
+      <p>Émissions complètes, interviews et reportages en vidéo</p>
+    </div>
+    <div class="collection-card">
+      <i class="fas fa-tshirt"></i>
+      <h4>Merchandising</h4>
+      <p>T-shirts, casquettes et accessoires Light Radio</p>
+    </div>
+    <div class="collection-card">
+      <i class="fas fa-book"></i>
+      <h4>Documents</h4>
+      <p>Livrets, guides et ressources imprimées</p>
+    </div>
+  </div>
+</section>
+
+<!-- GRILLE DES PRODUITS -->
+<div class="catalogue-grid" id="productsContainer">
+  
+  <!-- PRODUIT 1 -->
+  <div class="product-card" data-category="audio">
+    <div class="product-category">Audio</div>
+    <div class="product-badge">Bestseller</div>
+    <img src="images/souvenir-hebdo.jpg" alt="Souvenir Hebdomadaire" class="product-image">
+    <div class="product-content">
+      <h3 class="product-title">Souvenir Hebdomadaire</h3>
+      <p class="product-desc">
+        Compilation des meilleurs moments de la semaine : prédications, 
+        enseignements et témoignages inspirants. Format MP3 haute qualité.
+      </p>
+      <div class="product-price">
+        <span class="product-old-price">5.000 FCFA</span>
+        3.500 FCFA
+      </div>
+      <div class="product-actions">
+        <button class="product-btn primary" onclick="addToCart(1)">
+          <i class="fas fa-cart-plus"></i> Ajouter
+        </button>
+        <button class="product-btn" onclick="viewDetails(1)">
+          <i class="fas fa-info-circle"></i> Détails
+        </button>
+      </div>
+    </div>
+  </div>
+  
+  <!-- PRODUIT 2 -->
+  <div class="product-card" data-category="audio">
+    <div class="product-category">Audio</div>
+    <img src="images/souvenir-mois.jpg" alt="Souvenir du Mois" class="product-image">
+    <div class="product-content">
+      <h3 class="product-title">Souvenir du Mois</h3>
+      <p class="product-desc">
+        Collection mensuelle des émissions marquantes, messages puissants 
+        et moments historiques de Light Radio. Pack complet 4 semaines.
+      </p>
+      <div class="product-price">
+        <span class="product-old-price">15.000 FCFA</span>
+        12.000 FCFA
+      </div>
+      <div class="product-actions">
+        <button class="product-btn primary" onclick="addToCart(2)">
+          <i class="fas fa-cart-plus"></i> Ajouter
+        </button>
+        <button class="product-btn" onclick="viewDetails(2)">
+          <i class="fas fa-info-circle"></i> Détails
+        </button>
+      </div>
+    </div>
+  </div>
+  
+  <!-- PRODUIT 3 -->
+  <div class="product-card" data-category="video">
+    <div class="product-category">Vidéo</div>
+    <div class="product-badge">Nouveau</div>
+    <img src="https://images.unsplash.com/photo-1563089145-599997674d42?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="DVD Best Of" class="product-image">
+    <div class="product-content">
+      <h3 class="product-title">DVD Best Of Light Radio</h3>
+      <p class="product-desc">
+        DVD collector avec les meilleurs moments vidéo : interviews exclusives, 
+        concerts gospel et événements spéciaux. Durée totale : 3 heures.
+      </p>
+      <div class="product-price">8.000 FCFA</div>
+      <div class="product-actions">
+        <button class="product-btn primary" onclick="addToCart(3)">
+          <i class="fas fa-cart-plus"></i> Ajouter
+        </button>
+        <button class="product-btn" onclick="viewDetails(3)">
+          <i class="fas fa-info-circle"></i> Détails
+        </button>
+      </div>
+    </div>
+  </div>
+  
+  <!-- PRODUIT 4 -->
+  <div class="product-card" data-category="merchandising">
+    <div class="product-category">Merchandising</div>
+    <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="T-Shirt Light Radio" class="product-image">
+    <div class="product-content">
+      <h3 class="product-title">T-Shirt Light Radio</h3>
+      <p class="product-desc">
+        T-shirt officiel Light Radio 93.9 FM. 100% coton, design exclusif, 
+        disponible en tailles S, M, L, XL. Montrez votre soutien à notre radio.
+      </p>
+      <div class="product-price">5.000 FCFA</div>
+      <div class="product-actions">
+        <button class="product-btn primary" onclick="addToCart(4)">
+          <i class="fas fa-cart-plus"></i> Ajouter
+        </button>
+        <button class="product-btn" onclick="viewDetails(4)">
+          <i class="fas fa-info-circle"></i> Détails
+        </button>
+      </div>
+    </div>
+  </div>
+  
+  <!-- PRODUIT 5 -->
+  <div class="product-card" data-category="audio">
+    <div class="product-category">Audio</div>
+    <img src="https://images.unsplash.com/photo-1478737270239-2f02b77fc618?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Prédications Annuelles" class="product-image">
+    <div class="product-content">
+      <h3 class="product-title">Prédications Annuelles 2024</h3>
+      <p class="product-desc">
+        Pack complet des prédications de l'année 2024. 52 messages puissants 
+        pour votre édification spirituelle. Livret d'accompagnement inclus.
+      </p>
+      <div class="product-price">
+        <span class="product-old-price">25.000 FCFA</span>
+        20.000 FCFA
+      </div>
+      <div class="product-actions">
+        <button class="product-btn primary" onclick="addToCart(5)">
+          <i class="fas fa-cart-plus"></i> Ajouter
+        </button>
+        <button class="product-btn" onclick="viewDetails(5)">
+          <i class="fas fa-info-circle"></i> Détails
+        </button>
+      </div>
+    </div>
+  </div>
+  
+  <!-- PRODUIT 6 -->
+  <div class="product-card" data-category="documents">
+    <div class="product-category">Documents</div>
+    <img src="https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Guide Spirituel" class="product-image">
+    <div class="product-content">
+      <h3 class="product-title">Guide Spirituel Light Radio</h3>
+      <p class="product-desc">
+        Livret de 100 pages avec enseignements, méditations et conseils 
+        pratiques pour la vie chrétienne. Édition limitée numérotée.
+      </p>
+      <div class="product-price">3.500 FCFA</div>
+      <div class="product-actions">
+        <button class="product-btn primary" onclick="addToCart(6)">
+          <i class="fas fa-cart-plus"></i> Ajouter
+        </button>
+        <button class="product-btn" onclick="viewDetails(6)">
+          <i class="fas fa-info-circle"></i> Détails
+        </button>
+      </div>
+    </div>
+  </div>
+  
+</div>
+
+<!-- ABONNEMENTS -->
+<section class="subscriptions-section">
+  <div class="container">
+    <h3><i class="fas fa-crown"></i> Abonnements Privilège</h3>
+    <div class="subscriptions-grid">
+      <div class="subscription-card">
+        <h4>Abonnement Basique</h4>
+        <div class="subscription-price">5.000 FCFA<span style="font-size: 1rem;">/mois</span></div>
+        <ul class="subscription-features">
+          <li><i class="fas fa-check"></i> Souvenir hebdomadaire</li>
+          <li><i class="fas fa-check"></i> Accès aux podcasts</li>
+          <li><i class="fas fa-check"></i> Newsletter exclusive</li>
+          <li><i class="fas fa-times"></i> Contenu premium</li>
+          <li><i class="fas fa-times"></i> Remise sur les produits</li>
+        </ul>
+        <button class="subscription-btn" onclick="subscribe('basique')">S'abonner</button>
+      </div>
+      
+      <div class="subscription-card featured">
+        <div style="background: var(--accent-orange); color: white; padding: 5px 15px; border-radius: 15px; display: inline-block; margin-bottom: 15px; font-weight: bold;">
+          <i class="fas fa-star"></i> Le Plus Populaire
+        </div>
+        <h4>Abonnement Premium</h4>
+        <div class="subscription-price">10.000 FCFA<span style="font-size: 1rem;">/mois</span></div>
+        <ul class="subscription-features">
+          <li><i class="fas fa-check"></i> Tous les avantages Basique</li>
+          <li><i class="fas fa-check"></i> Souvenir mensuel inclus</li>
+          <li><i class="fas fa-check"></i> Accès au contenu premium</li>
+          <li><i class="fas fa-check"></i> 20% de remise produits</li>
+          <li><i class="fas fa-check"></i> Support prioritaire</li>
+        </ul>
+        <button class="subscription-btn" onclick="subscribe('premium')">S'abonner</button>
+      </div>
+      
+      <div class="subscription-card">
+        <h4>Abonnement Annuel</h4>
+        <div class="subscription-price">100.000 FCFA<span style="font-size: 1rem;">/an</span></div>
+        <ul class="subscription-features">
+          <li><i class="fas fa-check"></i> Tous les avantages Premium</li>
+          <li><i class="fas fa-check"></i> 2 mois gratuits</li>
+          <li><i class="fas fa-check"></i> Kit bienvenue offert</li>
+          <li><i class="fas fa-check"></i> Invitation événements</li>
+          <li><i class="fas fa-check"></i> Cadeau anniversaire</li>
+        </ul>
+        <button class="subscription-btn" onclick="subscribe('annuel')">S'abonner</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PANIER FLOTTANT -->
+<div class="cart-floating" onclick="viewCart()">
+  <i class="fas fa-shopping-cart"></i>
+  <div class="cart-count" id="cartCount">0</div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h3>Light Radio 93.9 FM</h3>
+        <p>Radio chrétienne d'édification, d'espérance et de transformation.</p>
+        <div style="margin-top: 15px;">
+          <i class="fas fa-pray"></i> Une radio qui prie avec vous
+        </div>
+      </div>
+
+      <div>
+        <h3>Contact & Adresse</h3>
+        <p><i class="fas fa-map-marker-alt"></i> Lomé – Togo</p>
+        <p><i class="fas fa-phone"></i> +228 93 79 01 01</p>
+        <p><i class="fas fa-envelope"></i> contact@lightradiotogo.com</p>
+        <p><i class="fas fa-clock"></i> 24h/24, 7j/7</p>
+      </div>
+
+      <div>
+        <h3>Suivez-nous</h3>
+        <p>
+          <a href="#" style="color: white; margin-right: 15px; text-decoration: none;"><i class="fab fa-facebook"></i> Facebook</a><br>
+          <a href="#" style="color: white; margin-right: 15px; text-decoration: none;"><i class="fab fa-youtube"></i> YouTube</a><br>
+          <a href="#" style="color: white; margin-right: 15px; text-decoration: none;"><i class="fab fa-instagram"></i> Instagram</a><br>
+          <a href="#" style="color: white; text-decoration: none;"><i class="fab fa-tiktok"></i> TikTok</a>
+        </p>
+      </div>
+    </div>
+
+    <div class="copy">
+      © 2025 Light Radio 93.9 FM – Tous droits réservés | Une radio au service de Dieu et de la communauté
+    </div>
+  </div>
+</footer>
+
+<!-- WHATSAPP -->
+<a href="https://wa.me/22893790101" class="whatsapp" target="_blank">
+  <i class="fab fa-whatsapp"></i>
+</a>
+
+<!-- Scripts Catalogue -->
+<script>
+  let cart = [];
+  
+  function filterProducts(category) {
+    // Mettre à jour les boutons actifs
+    document.querySelectorAll('.catalogue-filter-btn').forEach(btn => {
+      btn.classList.remove('active');
+    });
+    event.target.classList.add('active');
+    
+    // Filtrer les produits
+    const products = document.querySelectorAll('.product-card');
+    
+    products.forEach(product => {
+      if (category === 'all' || product.dataset.category === category) {
+        product.style.display = 'block';
+        // Animation d'apparition
+        product.style.animation = 'none';
+        setTimeout(() => {
+          product.style.animation = 'fadeInUp 0.5s ease forwards';
+        }, 10);
+      } else {
+        product.style.display = 'none';
+      }
+    });
+  }
+  
+  function addToCart(productId) {
+    const products = {
+      1: { id: 1, name: 'Souvenir Hebdomadaire', price: 3500 },
+      2: { id: 2, name: 'Souvenir du Mois', price: 12000 },
+      3: { id: 3, name: 'DVD Best Of Light Radio', price: 8000 },
+      4: { id: 4, name: 'T-Shirt Light Radio', price: 5000 },
+      5: { id: 5, name: 'Prédications Annuelles 2024', price: 20000 },
+      6: { id: 6, name: 'Guide Spirituel Light Radio', price: 3500 }
+    };
+    
+    const product = products[productId];
+    const existingItem = cart.find(item => item.id === productId);
+    
+    if (existingItem) {
+      existingItem.quantity += 1;
+    } else {
+      cart.push({
+        ...product,
+        quantity: 1
+      });
+    }
+    
+    updateCartCount();
+    showNotification(`${product.name} ajouté au panier!`, 'success');
+  }
+  
+  function viewDetails(productId) {
+    const productNames = {
+      1: 'Souvenir Hebdomadaire',
+      2: 'Souvenir du Mois',
+      3: 'DVD Best Of Light Radio',
+      4: 'T-Shirt Light Radio',
+      5: 'Prédications Annuelles 2024',
+      6: 'Guide Spirituel Light Radio'
+    };
+    
+    alert(`Détails du produit: ${productNames[productId]}\n\nPour plus d'informations ou pour commander, contactez-nous par WhatsApp au +228 93 79 01 01.`);
+  }
+  
+  function updateCartCount() {
+    const totalItems = cart.reduce((total, item) => total + item.quantity, 0);
+    document.getElementById('cartCount').textContent = totalItems;
+  }
+  
+  function viewCart() {
+    if (cart.length === 0) {
+      alert('Votre panier est vide.');
+      return;
+    }
+    
+    let cartContent = '🛒 Votre Panier Light Radio\n\n';
+    let total = 0;
+    
+    cart.forEach(item => {
+      const itemTotal = item.price * item.quantity;
+      total += itemTotal;
+      cartContent += `• ${item.name} x${item.quantity} : ${item.price.toLocaleString()} FCFA\n`;
+    });
+    
+    cartContent += `\n💰 Total: ${total.toLocaleString()} FCFA\n\n`;
+    cartContent += 'Pour commander, contactez-nous par WhatsApp.';
+    
+    alert(cartContent);
+  }
+  
+  function subscribe(plan) {
+    const planNames = {
+      'basique': 'Abonnement Basique',
+      'premium': 'Abonnement Premium',
+      'annuel': 'Abonnement Annuel'
+    };
+    
+    const prices = {
+      'basique': '5.000 FCFA/mois',
+      'premium': '10.000 FCFA/mois',
+      'annuel': '100.000 FCFA/an'
+    };
+    
+    const message = `Je souhaite m'abonner au ${planNames[plan]} (${prices[plan]}).\n\nPourriez-vous me donner plus d'informations ?`;
+    
+    // Ouvrir WhatsApp avec le message
+    const phoneNumber = '22893790101';
+    const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
+    window.open(whatsappUrl, '_blank');
+  }
+  
+  function showNotification(message, type) {
+    // Créer une notification temporaire
+    const notification = document.createElement('div');
+    notification.textContent = message;
+    notification.style.cssText = `
+      position: fixed;
+      top: 100px;
+      right: 20px;
+      background: ${type === 'success' ? '#4CAF50' : '#2196F3'};
+      color: white;
+      padding: 15px 25px;
+      border-radius: 10px;
+      z-index: 10000;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+      animation: slideInRight 0.3s ease;
+    `;
+    
+    document.body.appendChild(notification);
+    
+    // Supprimer après 3 secondes
+    setTimeout(() => {
+      notification.style.animation = 'slideOutRight 0.3s ease';
+      setTimeout(() => {
+        notification.remove();
+      }, 300);
+    }, 3000);
+    
+    // Ajouter les animations CSS
+    const style = document.createElement('style');
+    style.textContent = `
+      @keyframes slideInRight {
+        from { transform: translateX(100%); opacity: 0; }
+        to { transform: translateX(0); opacity: 1; }
+      }
+      @keyframes slideOutRight {
+        from { transform: translateX(0); opacity: 1; }
+        to { transform: translateX(100%); opacity: 0; }
+      }
+    `;
+    document.head.appendChild(style);
+  }
+  
+  // Initialiser le compte du panier
+  document.addEventListener('DOMContentLoaded', updateCartCount);
+</script>
+
+<script src="js/player.js"></script>
+
+</body>
+</html>
